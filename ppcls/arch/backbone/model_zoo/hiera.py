@@ -160,7 +160,7 @@ def conv_nd(n: int) -> Type[paddle.nn.Module]:
 
 
 def do_pool(x: paddle.Tensor, stride: int) -> paddle.Tensor:
-    return x.view(x.shape[0], stride, -1, x.shape[-1]).max(axis=1)
+    return x.reshape(x.shape[0], stride, -1, x.shape[-1]).max(axis=1)
 
 
 def get_resized_mask(target_size: paddle.Size, mask: paddle.Tensor) -> paddle.Tensor:
@@ -189,7 +189,7 @@ def undo_windowing(
     D = len(shape)
     B, C = x.shape[0], x.shape[-1]
     num_MUs = [(s // mu) for s, mu in zip(shape, mu_shape)]
-    x = x.view(B, *num_MUs, *mu_shape, C)
+    x = x.reshape(B, *num_MUs, *mu_shape, C)
     permute = (
         [0]
         + sum([list(p) for p in zip(range(1, 1 + D), range(1 + D, 1 + 2 * D))], [])
@@ -213,11 +213,11 @@ class Unroll(paddle.nn.Module):
     def forward(self, x: paddle.Tensor) -> paddle.Tensor:
         B, _, C = x.shape
         cur_size = self.size
-        x = x.view(*([B] + cur_size + [C]))
+        x = x.reshape(*([B] + cur_size + [C]))
         for strides in self.schedule:
             cur_size = [(i // s) for i, s in zip(cur_size, strides)]
             new_shape = [B] + sum([[i, s] for i, s in zip(cur_size, strides)], []) + [C]
-            x = x.view(new_shape)
+            x = x.reshape(new_shape)
             L = len(new_shape)
             permute = (
                 [0] + list(range(2, L - 1, 2)) + list(range(1, L - 1, 2)) + [L - 1]
@@ -257,7 +257,7 @@ class Reroll(paddle.nn.Module):
         D = len(size)
         cur_mu_shape = [1] * D
         for strides in schedule:
-            x = x.view(B, *strides, N // math.prod(strides), *cur_mu_shape, C)
+            x = x.reshape(B, *strides, N // math.prod(strides), *cur_mu_shape, C)
             L = len(x.shape)
             permute = (
                 [0, 1 + D]
@@ -271,7 +271,7 @@ class Reroll(paddle.nn.Module):
                 cur_mu_shape[i] *= strides[i]
             x = x.reshape(B, -1, *cur_mu_shape, C)
             N = x.shape[1]
-        x = x.view(B, N, *cur_mu_shape, C)
+        x = x.reshape(B, N, *cur_mu_shape, C)
         if mask is not None:
             return x
         x = undo_windowing(x, size, cur_mu_shape)
@@ -374,7 +374,7 @@ class MaskUnitAttention(paddle.nn.Module):
         )
         q, k, v = qkv[0], qkv[1], qkv[2]
         if self.q_stride > 1:
-            q = q.view(
+            q = q.reshape(
                 B, self.heads, num_windows, self.q_stride, -1, self.head_dim
             ).max(axis=3)
         attn = q * self.scale @ k.transpose(-1, -2)
@@ -656,7 +656,7 @@ class Hiera(paddle.nn.Module):
         intermediates = []
         x = self.patch_embed(
             x,
-            mask=mask.view(x.shape[0], 1, *self.mask_spatial_shape)
+            mask=mask.reshape(x.shape[0], 1, *self.mask_spatial_shape)
             if mask is not None
             else None,
         )
@@ -665,7 +665,7 @@ class Hiera(paddle.nn.Module):
         if mask is not None:
             x = x[
                 mask[..., None].tile(repeat_times=[1, self.mu_size, x.shape[2]])
-            ].view(x.shape[0], -1, x.shape[-1])
+            ].reshape(x.shape[0], -1, x.shape[-1])
         for i, blk in enumerate(self.blocks):
             x = blk(x)
             if return_intermediates and i in self.stage_ends:
