@@ -81,4 +81,4 @@ print(logits.shape)  # [1, 1000]
 
 ## 4. 许可证
 
-MambaVision 源代码遵循 [NVIDIA Source Code License-NC](https://github.com/NVlabs/MambaVision/blob/main/LICENSE)，预训练权重遵循 [CC-BY-NC-SA-4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)。使用代码和权重前请确认符合相应许可证条款。
+此 PaddleClas 实现的源代码遵循 [Apache-2.0](../../../../LICENSE)。
