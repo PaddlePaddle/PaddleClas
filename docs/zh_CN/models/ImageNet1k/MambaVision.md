@@ -6,7 +6,7 @@ MambaVision 是 NVIDIA 提出的分层视觉骨干网络，在统一架构中结
 
 - 论文：[MambaVision: A Hybrid Mamba-Transformer Vision Backbone](https://arxiv.org/abs/2407.08083)
 - 官方实现：[NVlabs/MambaVision](https://github.com/NVlabs/MambaVision)
-- PaddlePaddle 权重：[AI Studio MambaVision 模型空间](https://aistudio.baidu.com/modelsdetail/51615)
+- PaddlePaddle 权重：[AI Studio MambaVision 模型空间](https://aistudio.baidu.com/modelsdetail/51615/space)
 
 本实现提供 11 个 MambaVision 分类模型入口及对应的 ImageNet-1K 训练、评估和推理配置。模型名称中的 `21K` 表示上游预训练数据来源，当前发布的权重均使用 1,000 类分类头。
 
@@ -28,9 +28,9 @@ MambaVision 是 NVIDIA 提出的分层视觉骨干网络，在统一架构中结
 
 以上 Paddle 指标使用转换后的 PaddlePaddle 权重在 ImageNet-1K 50,000 张验证图像上评估。转换前后的逐图 Top-1 预测一致率均为 100%，logits 最大绝对差均小于 `1e-4`。这些结果用于验证权重转换和前向计算的一致性，不代表使用 PaddlePaddle 从头训练复现论文精度。
 
-全部权重可从 [AI Studio MambaVision 模型空间](https://aistudio.baidu.com/modelsdetail/51615) 下载。请根据表中的 PaddleClas 名称选择对应的权重文件。
+全部权重可从 [AI Studio MambaVision 模型空间](https://aistudio.baidu.com/modelsdetail/51615/space) 下载。请根据表中的 PaddleClas 名称选择对应的权重文件。
 
-当前不提供 `pretrained=True` 自动下载。下载权重后，请将本地 `.pdparams` 文件路径传给模型工厂的 `pretrained` 参数，或通过配置项 `Global.pretrained_model` 加载。
+调用模型工厂时，设置 `pretrained=True` 可自动下载并加载对应的预训练权重。也可以将本地 `.pdparams` 文件路径传给 `pretrained` 参数，或通过配置项 `Global.pretrained_model` 加载。
 
 ## 3. 使用方法
 
@@ -69,8 +69,10 @@ python tools/infer.py \
 import paddle
 
 from ppcls.arch.backbone import MambaVision_T
+from ppcls.utils import logger
 
-model = MambaVision_T(pretrained="/path/to/mambavision_tiny_1k.pdparams")
+logger.init_logger()
+model = MambaVision_T(pretrained=True)
 model.eval()
 
 x = paddle.randn([1, 3, 224, 224])
