@@ -771,6 +771,14 @@ from .model_zoo.shvit import (
     SHViT_S3,
     SHViT_S4,
 )
+from .model_zoo.focalnet import (
+    FocalNet_tiny_srf,
+    FocalNet_tiny_lrf,
+    FocalNet_small_srf,
+    FocalNet_small_lrf,
+    FocalNet_base_srf,
+    FocalNet_base_lrf,
+)
 
 
 # help whl get all the models' api (class type) and components' api (func type)
