@@ -771,6 +771,13 @@ from .model_zoo.shvit import (
     SHViT_S3,
     SHViT_S4,
 )
+from .model_zoo.poolformer import (
+    PoolFormer_s12,
+    PoolFormer_s24,
+    PoolFormer_s36,
+    PoolFormer_m36,
+    PoolFormer_m48,
+)
 
 
 # help whl get all the models' api (class type) and components' api (func type)
