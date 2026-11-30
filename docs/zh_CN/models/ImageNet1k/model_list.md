@@ -55,13 +55,14 @@
   - [4.2 轻量级模型](#Transformer_lite)
     - [MobileViT 系列](#MobileViT)
     - [SwiftFormer 系列](#SwiftFormer)
+    - [TinyViT 系列](#TinyViT)
 - [五、参考文献](#reference)
 
 <a name="Overview"></a>
 
 ## 一、模型库概览图
 
-基于 ImageNet1k 分类数据集，PaddleClas 支持 40 个系列分类网络结构以及对应的 231 个图像分类预训练模型，训练技巧、每个系列网络结构的简单介绍和性能评估将在相应章节展现，下面所有的速度指标评估环境如下：
+基于 ImageNet1k 分类数据集，PaddleClas 支持 41 个系列分类网络结构以及对应的 234 个图像分类预训练模型，训练技巧、每个系列网络结构的简单介绍和性能评估将在相应章节展现，下面所有的速度指标评估环境如下：
 * Arm CPU 的评估环境基于骁龙 855(SD855)。
 * Intel CPU 的评估环境基于 Intel(R) Xeon(R) Gold 6148。
 * GPU 评估环境基于 V100 机器，在 FP32+TensorRT-8.0.3.4 配置下运行 2100 次测得（去除前 100 次的 warmup 时间）。
@@ -793,6 +794,18 @@ SwiftFormer 系列模型的精度、速度指标如下表所示，更多关于�
 | SwiftFormer_L1    | 0.8091 | 0.9528 | 0.809 | - | 1.609 | 12.1 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/SwiftFormer_L1_paddle.pdparams) |
 | SwiftFormer_L3    | 0.8300 | 0.9617 | 0.830 | - | 4.029 | 28.5 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/SwiftFormer_L3_paddle.pdparams) |
 
+<a name="TinyViT"></a>
+
+## TinyViT 系列 <sup>[[50](#ref50)]</sup>
+
+TinyViT 系列模型的精度、速度指标如下表所示，更多关于该系列的模型介绍可以参考：[TinyViT 系列模型文档](TinyViT.md)。
+
+| Models | Top1 | Top5 | Reference<br>top1 | Reference<br>top5 | FLOPs<br>(G) | Params<br>(M) | 预训练模型下载地址 |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| TinyViT_5M | 0.7902 | 0.9473 | 0.791 | - | 1.266 | 5.39 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/TinyViT_5M_pretrained.pdparams) |
+| TinyViT_11M | 0.8145 | 0.9578 | 0.815 | - | 2.028 | 11.00 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/TinyViT_11M_pretrained.pdparams) |
+| TinyViT_21M | 0.8310 | 0.9657 | 0.831 | - | 4.268 | 21.20 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/TinyViT_21M_pretrained.pdparams) |
+
 <a name='reference'></a>
 
 ## 五、参考文献
@@ -895,3 +908,5 @@ TRANSFORMERS FOR IMAGE RECOGNITION AT SCALE.
 <a name="ref48">[48]</a>MobileOne: An Improved One millisecond Mobile Backbone. arXiv:2206.04040.
 
 <a name="ref49">[49]</a>Abdelrahman Shaker, Muhammad Maaz, Hanoona Rasheed, Salman Khan, Ming-Hsuan Yang, Fahad Shahbaz Khan. SwiftFormer: Efficient Additive Attention for Transformer-based Real-time Mobile Vision Applications.
+
+<a name="ref50">[50]</a>Kan Wu, Jinnian Zhang, Houwen Peng, Mengchen Liu, Bin Xiao, Jianlong Fu, Lu Yuan. TinyViT: Fast Pretraining Distillation for Small Vision Transformers. ECCV 2022.

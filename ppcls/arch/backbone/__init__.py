@@ -771,6 +771,7 @@ from .model_zoo.shvit import (
     SHViT_S3,
     SHViT_S4,
 )
+from .model_zoo.tinyvit import TinyViT_5M, TinyViT_11M, TinyViT_21M
 
 
 # help whl get all the models' api (class type) and components' api (func type)
