@@ -56,6 +56,7 @@
     - [UniFormer 系列](#UniFormer)
     - [DSNet 系列](#DSNet)
     - [FastViT 系列](#FastViT)
+    - [PoolFormer 系列](#PoolFormer)
   - [4.2 轻量级模型](#Transformer_lite)
     - [MobileViT 系列](#MobileViT)
     - [SwiftFormer 系列](#SwiftFormer)
@@ -65,7 +66,7 @@
 
 ## 一、模型库概览图
 
-基于 ImageNet1k 分类数据集，PaddleClas 支持 40 个系列分类网络结构以及对应的 231 个图像分类预训练模型，训练技巧、每个系列网络结构的简单介绍和性能评估将在相应章节展现，下面所有的速度指标评估环境如下：
+基于 ImageNet1k 分类数据集，PaddleClas 支持 41 个系列分类网络结构以及对应的 236 个图像分类预训练模型，训练技巧、每个系列网络结构的简单介绍和性能评估将在相应章节展现，下面所有的速度指标评估环境如下：
 * Arm CPU 的评估环境基于骁龙 855(SD855)。
 * Intel CPU 的评估环境基于 Intel(R) Xeon(R) Gold 6148。
 * GPU 评估环境基于 V100 机器，在 FP32+TensorRT 配置下运行 2100 次测得（去除前 100 次的 warmup 时间）。
@@ -846,6 +847,20 @@ NaFlexViT 系列当前在 PaddleClas 中已补充基础分类主干、ImageNet1k
 | DSNet_small | 0.8196    | 0.9596    | -                | -                | -                 | 3.5      | 23.0      | [下载链接](https://paddle-imagenet-models-name.bj.bcebos.com/dygraph/DSNet_small_pretrained.pdparams) | [下载链接](https://paddle-imagenet-models-name.bj.bcebos.com/dygraph/inference/DSNet_small_infer.tar) |
 | DSNet_base  | 0.8175    | 0.9522    | -                | -                | -                 | 8.4      | 49.3      | [下载链接](https://paddle-imagenet-models-name.bj.bcebos.com/dygraph/DSNet_base_pretrained.pdparams) | [下载链接](https://paddle-imagenet-models-name.bj.bcebos.com/dygraph/inference/DSNet_base_infer.tar) |
 
+<a name="PoolFormer"></a>
+
+## PoolFormer 系列 <sup>[[55](#ref55)]</sup>
+
+PoolFormer 系列模型的精度、速度指标如下表所示，更多关于该系列的模型介绍可以参考：[PoolFormer 系列模型文档](PoolFormer.md)。
+
+| Models | Top1 | Top5 | Reference<br>top1 | Reference<br>top5 | FLOPs<br>(G) | Params<br>(M) | 预训练模型下载地址 |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| PoolFormer_s12 | 0.7726 | 0.9352 | 0.772 | - | 1.819 | 11.92 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/PoolFormer_s12_pretrained.pdparams) |
+| PoolFormer_s24 | 0.8037 | 0.9501 | 0.803 | - | 3.405 | 21.39 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/PoolFormer_s24_pretrained.pdparams) |
+| PoolFormer_s36 | 0.8135 | 0.9544 | 0.814 | - | 4.991 | 30.86 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/PoolFormer_s36_pretrained.pdparams) |
+| PoolFormer_m36 | 0.8217 | 0.9571 | 0.821 | - | 8.785 | 56.17 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/PoolFormer_m36_pretrained.pdparams) |
+| PoolFormer_m48 | 0.8248 | 0.9597 | 0.825 | - | 11.568 | 73.47 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/PoolFormer_m48_pretrained.pdparams) |
+
 <a name="Transformer_lite"></a>
 
 ### 4.2 轻量级模型
@@ -1001,3 +1016,5 @@ TRANSFORMERS FOR IMAGE RECOGNITION AT SCALE.
 <a name="ref53">[53]</a>MobileOne: An Improved One millisecond Mobile Backbone. arXiv:2206.04040.
 
 <a name="ref54">[54]</a>Abdelrahman Shaker, Muhammad Maaz, Hanoona Rasheed, Salman Khan, Ming-Hsuan Yang, Fahad Shahbaz Khan. SwiftFormer: Efficient Additive Attention for Transformer-based Real-time Mobile Vision Applications.
+
+<a name="ref55">[55]</a>Weihao Yu, Mi Luo, Pan Zhou, Chenyang Si, Yichen Zhou, Xinchao Wang, Jiashi Feng, Shuicheng Yan. MetaFormer Is Actually What You Need for Vision. CVPR 2022.
