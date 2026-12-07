@@ -23,8 +23,8 @@ import paddle.nn.functional as F
 from ....utils.save_load import load_dygraph_pretrain
 
 _WEIGHTS_BASE_URL = (
-    "https://git.aistudio.baidu.com/api/v1/repos/"
-    "MambaVision/MambaVision/media"
+    "https://paddle-model-ecology.bj.bcebos.com/"
+    "paddlex/official_pretrained_model"
 )
 
 MODEL_URLS = {
