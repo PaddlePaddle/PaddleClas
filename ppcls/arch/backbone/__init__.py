@@ -783,6 +783,13 @@ from .model_zoo.shvit import (
     SHViT_S3,
     SHViT_S4,
 )
+from .model_zoo.inceptionnext import (
+    InceptionNeXt_atto,
+    InceptionNeXt_tiny,
+    InceptionNeXt_small,
+    InceptionNeXt_base,
+    InceptionNeXt_base_384,
+)
 
 
 # help whl get all the models' api (class type) and components' api (func type)
