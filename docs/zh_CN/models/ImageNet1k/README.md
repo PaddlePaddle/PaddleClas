@@ -36,6 +36,7 @@
     - [PeleeNet](#PeleeNet)
     - [CSPNet](#CSPNet)
     - [YOLO26 系列](#YOLO26)
+    - [InceptionNeXt 系列](#InceptionNeXt)
     - [其他模型](#Others)
   - [3.2 轻量级模型](#CNN_lite)
     - [移动端系列](#Mobile)
@@ -528,6 +529,20 @@ YOLO26 系列模型的精度指标如下表所示，更多介绍可以参考：[
 | YOLO26l-cls | 0.791 | 0.946 | 0.790 | 0.946 | 6.2 | 14.1 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/yolo26l-cls.pdparams) |
 | YOLO26x-cls | 0.799 | 0.950 | 0.799 | 0.950 | 13.6 | 29.6 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/yolo26x-cls.pdparams) |
 
+<a name="InceptionNeXt"></a>
+
+## InceptionNeXt 系列 <sup>[[55](#ref55)]</sup>
+
+InceptionNeXt 系列模型的精度、速度指标如下表所示，更多关于该系列的模型介绍可以参考：[InceptionNeXt 系列模型文档](InceptionNeXt.md)。
+
+| Models | Top1 | Top5 | Reference<br>top1 | Reference<br>top5 | FLOPs<br>(G) | Params<br>(M) | 预训练模型下载地址 |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| InceptionNeXt_atto | 0.7535 | 0.9256 | 0.753 | - | 0.509 | 4.16 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/InceptionNeXt_atto_pretrained.pdparams) |
+| InceptionNeXt_tiny | 0.8245 | 0.9602 | 0.823 | - | 4.207 | 28.07 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/InceptionNeXt_tiny_pretrained.pdparams) |
+| InceptionNeXt_small | 0.8357 | 0.9660 | 0.835 | - | 8.384 | 49.40 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/InceptionNeXt_small_pretrained.pdparams) |
+| InceptionNeXt_base | 0.8403 | 0.9679 | 0.840 | - | 14.878 | 86.71 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/InceptionNeXt_base_pretrained.pdparams) |
+| InceptionNeXt_base_384 | 0.8522 | 0.9744 | 0.852 | - | 43.712 | 86.71 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/InceptionNeXt_base_384_pretrained.pdparams) |
+
 <a name="Others"></a>
 
 ## 其他模型
@@ -1019,3 +1034,4 @@ TRANSFORMERS FOR IMAGE RECOGNITION AT SCALE.
 <a name="ref54">[54]</a>Abdelrahman Shaker, Muhammad Maaz, Hanoona Rasheed, Salman Khan, Ming-Hsuan Yang, Fahad Shahbaz Khan. SwiftFormer: Efficient Additive Attention for Transformer-based Real-time Mobile Vision Applications.
 
 <a name="ref55">[55]</a>Jianwei Yang, Chunyuan Li, Xiyang Dai, Lu Yuan, Jianfeng Gao. Focal Modulation Networks. NeurIPS 2022.
+<a name="ref55">[55]</a>Weihao Yu, Pan Zhou, Shuicheng Yan, Xinchao Wang. InceptionNeXt: When Inception Meets ConvNeXt. CVPR 2024.
