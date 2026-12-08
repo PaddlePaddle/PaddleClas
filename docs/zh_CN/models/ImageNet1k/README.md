@@ -54,7 +54,6 @@
     - [TNT 系列](#TNT)
     - [NextViT 系列](#NextViT)
     - [UniFormer 系列](#UniFormer)
-    - [iFormer 系列](#iFormer)
     - [DSNet 系列](#DSNet)
     - [FastViT 系列](#FastViT)
   - [4.2 轻量级模型](#Transformer_lite)
@@ -834,23 +833,6 @@ NaFlexViT 系列当前在 PaddleClas 中已补充基础分类主干、ImageNet1k
 | UniFormer_small_plus_dim64    | 0.8325 | 0.9649 | 3.91 | 6.56 | 10.69 | 3.99 | 24.04   | [下载链接](https://paddle-imagenet-models-name.bj.bcebos.com/dygraph/UniFormer_small_plus_dim64_pretrained.pdparams) | [下载链接](https://paddle-imagenet-models-name.bj.bcebos.com/dygraph/inference/UniFormer_small_plus_dim64_infer.tar) |
 | UniFormer_base     | 0.8376 | 0.9672 | 8.19 | 12.98 |21.29 | 7.77 | 49.78   | [下载链接](https://paddle-imagenet-models-name.bj.bcebos.com/dygraph/UniFormer_base_pretrained.pdparams) | [下载链接](https://paddle-imagenet-models-name.bj.bcebos.com/dygraph/inference/UniFormer_base_infer.tar) |
 | UniFormer_base_ls    | 0.8398 | 0.9675 | 14.79 | - | 22.20 | 7.77 | 49.78 | [下载链接](https://paddle-imagenet-models-name.bj.bcebos.com/dygraph/UniFormer_base_ls_pretrained.pdparams) | [下载链接](https://paddle-imagenet-models-name.bj.bcebos.com/dygraph/inference/UniFormer_base_ls_infer.tar) |
-
-<a name="iFormer"></a>
-
-## iFormer 系列
-
-iFormer 提供 Small、Base、Large 的 224 和 384 分辨率版本。模型介绍、数据准备、预测与训练评估命令见 [iFormer 系列模型文档](iFormer.md)。下表为官方预训练权重转换后在完整 ImageNet-1K 验证集上的结果，准确率用 0 到 1 表示；采用与官方 timm 一致的共享预处理，详细口径及跨框架对比见模型文档。
-
-| 模型 | 输入尺寸 | Top-1 Acc | Top-5 Acc | Paddle 权重文件 |
-| --- | --- | --- | --- | --- |
-| iformer_small | 224 | 0.83366 | 0.96550 | `pretrained/iformer_small.pdparams` |
-| iformer_small_384 | 384 | 0.84628 | 0.97220 | `pretrained/iformer_small_384.pdparams` |
-| iformer_base | 224 | 0.84614 | 0.96964 | `pretrained/iformer_base.pdparams` |
-| iformer_base_384 | 384 | 0.85702 | 0.97620 | `pretrained/iformer_base_384.pdparams` |
-| iformer_large | 224 | 0.84734 | 0.97016 | `pretrained/iformer_large.pdparams` |
-| iformer_large_384 | 384 | 0.85834 | 0.97560 | `pretrained/iformer_large_384.pdparams` |
-
-六份转换后的权重已保存在本次迁移工作目录中，公开下载地址尚待发布；当前需按模型文档显式指定本地权重路径。
 
 <a name="DSNet"></a>
 

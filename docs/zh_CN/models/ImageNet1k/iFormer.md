@@ -46,7 +46,7 @@ Small、Base、Large 分别提供 224 和 384 两种输入分辨率，共六份�
 | iformer_large | 84.8 | 84.734 | 84.734 | 97.016 | 97.016 | 100% |
 | iformer_large_384 | 85.8 | 85.834 | 85.834 | 97.560 | 97.560 | 100% |
 
-官方报告列摘自官方仓库，仅作参考；对齐判断以同一评估流程下两套框架的实测结果为依据。每个模型在 50,000 张图片上均无 Top-1 预测分歧。可审阅的样本数、正确预测数、权重 SHA256 和数值检查结果见 [精度对齐记录](iFormer_alignment.json)。这些结果来自官方预训练权重转换，尚未完成 Paddle 从头训练或训练过程精度对齐。
+官方报告列摘自官方仓库，仅作参考；对齐判断以同一评估流程下两套框架的实测结果为依据。每个模型在 50,000 张图片上均无 Top-1 预测分歧。这些结果来自官方预训练权重转换，尚未完成 Paddle 从头训练或训练过程精度对齐。
 
 <a name="2"></a>
 
@@ -202,22 +202,7 @@ python tools/train.py \
 
 通过标准为 Top-1、Top-5 差值均不超过 0.1 个百分点，且逐图 Top-1 预测一致率至少为 99.5%；本次六种模型的准确率差值均为 0，一致率均为 100%。这不要求两套框架的浮点 logits 逐位相同。
 
-本次迁移工作目录还保留了完整转换与对齐脚本及日志：
-
-```text
-/data2/baidu_98_iformer/
-├── convert_iformer/
-│   ├── run_all_alignment.py
-│   ├── alignment_worker.py
-│   ├── alignment_common.py
-│   └── alignment/
-│       ├── README.md
-│       ├── summary.json
-│       └── iformer_*/alignment_report.json
-└── PaddleClas/pretrained/iformer_*.pdparams
-```
-
-上述脚本位于迁移工作目录中，不属于当前 PaddleClas 仓库内置工具。完整复核记录另存于 `iformer_alignment_results_20261207.tar.gz`；仓库中保留便于审阅的 [精度对齐记录](iFormer_alignment.json)。训练损失曲线、梯度、优化器更新及完整训练最终精度对齐尚未完成。
+训练损失曲线、梯度、优化器更新及完整训练最终精度对齐尚未完成。
 
 <a name="6"></a>
 
