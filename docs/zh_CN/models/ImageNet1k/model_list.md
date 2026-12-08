@@ -53,6 +53,7 @@
     - [PVTV2 系列](#PVTV2)
     - [LeViT 系列](#LeViT)
     - [TNT 系列](#TNT)
+    - [FocalNet 系列](#FocalNet)
   - [4.2 轻量级模型](#Transformer_lite)
     - [MobileViT 系列](#MobileViT)
     - [SwiftFormer 系列](#SwiftFormer)
@@ -62,7 +63,7 @@
 
 ## 一、模型库概览图
 
-基于 ImageNet1k 分类数据集，PaddleClas 支持 41 个系列分类网络结构以及对应的 236 个图像分类预训练模型，训练技巧、每个系列网络结构的简单介绍和性能评估将在相应章节展现，下面所有的速度指标评估环境如下：
+基于 ImageNet1k 分类数据集，PaddleClas 支持 41 个系列分类网络结构以及对应的 237 个图像分类预训练模型，训练技巧、每个系列网络结构的简单介绍和性能评估将在相应章节展现，下面所有的速度指标评估环境如下：
 * Arm CPU 的评估环境基于骁龙 855(SD855)。
 * Intel CPU 的评估环境基于 Intel(R) Xeon(R) Gold 6148。
 * GPU 评估环境基于 V100 机器，在 FP32+TensorRT-8.0.3.4 配置下运行 2100 次测得（去除前 100 次的 warmup 时间）。
@@ -779,6 +780,21 @@ DeiT（Data-efficient Image Transformers）系列模型的精度、速度指标�
 
 **注**：TNT 模型的数据预处理部分 `NormalizeImage` 中的 `mean` 与 `std` 均为 0.5。
 
+<a name="FocalNet"></a>
+
+## FocalNet 系列 <sup>[[50](#ref50)]</sup>
+
+FocalNet 系列模型的精度、速度指标如下表所示，更多关于该系列的模型介绍可以参考：[FocalNet 系列模型文档](FocalNet.md)。
+
+| Models | Top1 | Top5 | Reference<br>top1 | Reference<br>top5 | FLOPs<br>(G) | Params<br>(M) | 预训练模型下载地址 |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| FocalNet_tiny_srf | 0.8207 | 0.9594 | 0.821 | - | 4.405 | 28.43 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/FocalNet_tiny_srf_pretrained.pdparams) |
+| FocalNet_tiny_lrf | 0.8208 | 0.9589 | 0.823 | - | 4.477 | 28.65 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/FocalNet_tiny_lrf_pretrained.pdparams) |
+| FocalNet_small_srf | 0.8339 | 0.9643 | 0.834 | - | 8.601 | 49.89 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/FocalNet_small_srf_pretrained.pdparams) |
+| FocalNet_small_lrf | 0.8351 | 0.9648 | 0.835 | - | 8.718 | 50.34 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/FocalNet_small_lrf_pretrained.pdparams) |
+| FocalNet_base_srf | 0.8370 | 0.9658 | 0.837 | - | 15.245 | 88.15 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/FocalNet_base_srf_pretrained.pdparams) |
+| FocalNet_base_lrf | 0.8374 | 0.9662 | 0.839 | - | 15.401 | 88.75 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/FocalNet_base_lrf_pretrained.pdparams) |
+
 <a name="Transformer_lite"></a>
 
 ### 4.2 轻量级模型
@@ -911,4 +927,5 @@ TRANSFORMERS FOR IMAGE RECOGNITION AT SCALE.
 
 <a name="ref49">[49]</a>Abdelrahman Shaker, Muhammad Maaz, Hanoona Rasheed, Salman Khan, Ming-Hsuan Yang, Fahad Shahbaz Khan. SwiftFormer: Efficient Additive Attention for Transformer-based Real-time Mobile Vision Applications.
 
+<a name="ref50">[50]</a>Jianwei Yang, Chunyuan Li, Xiyang Dai, Lu Yuan, Jianfeng Gao. Focal Modulation Networks. NeurIPS 2022.
 <a name="ref50">[50]</a>Weihao Yu, Pan Zhou, Shuicheng Yan, Xinchao Wang. InceptionNeXt: When Inception Meets ConvNeXt. CVPR 2024.
