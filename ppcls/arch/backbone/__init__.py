@@ -21,6 +21,18 @@ from .legendary_models.mobilenet_v1 import (
     MobileNetV1_x0_75,
     MobileNetV1,
 )
+from .model_zoo.hiera import (
+    hiera_tiny_224,
+    hiera_small_224,
+    hiera_base_224,
+    hiera_base_plus_224,
+    hiera_large_224,
+    hiera_huge_224,
+    hiera_base_16x224,
+    hiera_base_plus_16x224,
+    hiera_large_16x224,
+    hiera_huge_16x224,
+)
 from .legendary_models.mobilenet_v3 import (
     MobileNetV3_small_x0_35,
     MobileNetV3_small_x0_5,
@@ -777,6 +789,19 @@ from .model_zoo.poolformer import (
     PoolFormer_s36,
     PoolFormer_m36,
     PoolFormer_m48,
+from .model_zoo.focalnet import (
+    FocalNet_tiny_srf,
+    FocalNet_tiny_lrf,
+    FocalNet_small_srf,
+    FocalNet_small_lrf,
+    FocalNet_base_srf,
+    FocalNet_base_lrf,
+from .model_zoo.inceptionnext import (
+    InceptionNeXt_atto,
+    InceptionNeXt_tiny,
+    InceptionNeXt_small,
+    InceptionNeXt_base,
+    InceptionNeXt_base_384,
 )
 
 
