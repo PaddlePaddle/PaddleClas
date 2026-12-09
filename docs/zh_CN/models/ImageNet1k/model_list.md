@@ -53,6 +53,7 @@
     - [PVTV2 系列](#PVTV2)
     - [LeViT 系列](#LeViT)
     - [TNT 系列](#TNT)
+    - [PoolFormer 系列](#PoolFormer)
     - [FocalNet 系列](#FocalNet)
   - [4.2 轻量级模型](#Transformer_lite)
     - [MobileViT 系列](#MobileViT)
@@ -781,6 +782,19 @@ DeiT（Data-efficient Image Transformers）系列模型的精度、速度指标�
 
 **注**：TNT 模型的数据预处理部分 `NormalizeImage` 中的 `mean` 与 `std` 均为 0.5。
 
+<a name="PoolFormer"></a>
+
+## PoolFormer 系列 <sup>[[50](#ref50)]</sup>
+
+PoolFormer 系列模型的精度、速度指标如下表所示，更多关于该系列的模型介绍可以参考：[PoolFormer 系列模型文档](PoolFormer.md)。
+
+| Models | Top1 | Top5 | Reference<br>top1 | Reference<br>top5 | FLOPs<br>(G) | Params<br>(M) | 预训练模型下载地址 |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| PoolFormer_s12 | 0.7726 | 0.9352 | 0.772 | - | 1.819 | 11.92 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/PoolFormer_s12_pretrained.pdparams) |
+| PoolFormer_s24 | 0.8037 | 0.9501 | 0.803 | - | 3.405 | 21.39 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/PoolFormer_s24_pretrained.pdparams) |
+| PoolFormer_s36 | 0.8135 | 0.9544 | 0.814 | - | 4.991 | 30.86 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/PoolFormer_s36_pretrained.pdparams) |
+| PoolFormer_m36 | 0.8217 | 0.9571 | 0.821 | - | 8.785 | 56.17 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/PoolFormer_m36_pretrained.pdparams) |
+| PoolFormer_m48 | 0.8248 | 0.9597 | 0.825 | - | 11.568 | 73.47 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/PoolFormer_m48_pretrained.pdparams) |
 <a name="FocalNet"></a>
 
 ## FocalNet 系列 <sup>[[50](#ref50)]</sup>
@@ -940,6 +954,7 @@ TRANSFORMERS FOR IMAGE RECOGNITION AT SCALE.
 
 <a name="ref49">[49]</a>Abdelrahman Shaker, Muhammad Maaz, Hanoona Rasheed, Salman Khan, Ming-Hsuan Yang, Fahad Shahbaz Khan. SwiftFormer: Efficient Additive Attention for Transformer-based Real-time Mobile Vision Applications.
 
+<a name="ref50">[50]</a>Weihao Yu, Mi Luo, Pan Zhou, Chenyang Si, Yichen Zhou, Xinchao Wang, Jiashi Feng, Shuicheng Yan. MetaFormer Is Actually What You Need for Vision. CVPR 2022.
 <a name="ref50">[50]</a>Kan Wu, Jinnian Zhang, Houwen Peng, Mengchen Liu, Bin Xiao, Jianlong Fu, Lu Yuan. TinyViT: Fast Pretraining Distillation for Small Vision Transformers. ECCV 2022.
 <a name="ref50">[50]</a>Jianwei Yang, Chunyuan Li, Xiyang Dai, Lu Yuan, Jianfeng Gao. Focal Modulation Networks. NeurIPS 2022.
 <a name="ref50">[50]</a>Weihao Yu, Pan Zhou, Shuicheng Yan, Xinchao Wang. InceptionNeXt: When Inception Meets ConvNeXt. CVPR 2024.

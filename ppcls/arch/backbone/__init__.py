@@ -783,6 +783,12 @@ from .model_zoo.shvit import (
     SHViT_S3,
     SHViT_S4,
 )
+from .model_zoo.poolformer import (
+    PoolFormer_s12,
+    PoolFormer_s24,
+    PoolFormer_s36,
+    PoolFormer_m36,
+    PoolFormer_m48,
 from .model_zoo.tinyvit import TinyViT_5M, TinyViT_11M, TinyViT_21M
 from .model_zoo.focalnet import (
     FocalNet_tiny_srf,
