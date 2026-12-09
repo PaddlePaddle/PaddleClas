@@ -62,6 +62,7 @@
   - [4.2 轻量级模型](#Transformer_lite)
     - [MobileViT 系列](#MobileViT)
     - [SwiftFormer 系列](#SwiftFormer)
+    - [TinyViT 系列](#TinyViT)
 - [五、参考文献](#reference)
 
 <a name="Overview"></a>
@@ -934,6 +935,18 @@ SwiftFormer 系列模型的精度、速度指标如下表所示，更多关于�
 | SwiftFormer_L3    | 0.8300 | 0.9617 | 0.830 | - | 4.029 | 28.5 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/SwiftFormer_L3_paddle.pdparams) |
 
 
+<a name="TinyViT"></a>
+
+## TinyViT 系列 <sup>[[55](#ref55)]</sup>
+
+TinyViT 系列模型的精度、速度指标如下表所示，更多关于该系列的模型介绍可以参考：[TinyViT 系列模型文档](TinyViT.md)。
+
+| Models | Top1 | Top5 | Reference<br>top1 | Reference<br>top5 | FLOPs<br>(G) | Params<br>(M) | 预训练模型下载地址 |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| TinyViT_5M | 0.7902 | 0.9473 | 0.791 | - | 1.266 | 5.39 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/TinyViT_5M_pretrained.pdparams) |
+| TinyViT_11M | 0.8145 | 0.9578 | 0.815 | - | 2.028 | 11.00 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/TinyViT_11M_pretrained.pdparams) |
+| TinyViT_21M | 0.8310 | 0.9657 | 0.831 | - | 4.268 | 21.20 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/TinyViT_21M_pretrained.pdparams) |
+
 <a name='reference'></a>
 
 ## 五、参考文献
@@ -1048,5 +1061,6 @@ TRANSFORMERS FOR IMAGE RECOGNITION AT SCALE.
 <a name="ref54">[54]</a>Abdelrahman Shaker, Muhammad Maaz, Hanoona Rasheed, Salman Khan, Ming-Hsuan Yang, Fahad Shahbaz Khan. SwiftFormer: Efficient Additive Attention for Transformer-based Real-time Mobile Vision Applications.
 
 <a name="ref55">[55]</a>Weihao Yu, Mi Luo, Pan Zhou, Chenyang Si, Yichen Zhou, Xinchao Wang, Jiashi Feng, Shuicheng Yan. MetaFormer Is Actually What You Need for Vision. CVPR 2022.
+<a name="ref55">[55]</a>Kan Wu, Jinnian Zhang, Houwen Peng, Mengchen Liu, Bin Xiao, Jianlong Fu, Lu Yuan. TinyViT: Fast Pretraining Distillation for Small Vision Transformers. ECCV 2022.
 <a name="ref55">[55]</a>Jianwei Yang, Chunyuan Li, Xiyang Dai, Lu Yuan, Jianfeng Gao. Focal Modulation Networks. NeurIPS 2022.
 <a name="ref55">[55]</a>Weihao Yu, Pan Zhou, Shuicheng Yan, Xinchao Wang. InceptionNeXt: When Inception Meets ConvNeXt. CVPR 2024.
