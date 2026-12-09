@@ -61,6 +61,7 @@
     - [FocalNet 系列](#FocalNet)
   - [4.2 轻量级模型](#Transformer_lite)
     - [MobileViT 系列](#MobileViT)
+    - [MobileCLIP 系列](#MobileCLIP)
     - [SwiftFormer 系列](#SwiftFormer)
     - [TinyViT 系列](#TinyViT)
 - [五、参考文献](#reference)
@@ -946,6 +947,14 @@ TinyViT 系列模型的精度、速度指标如下表所示，更多关于该系
 | TinyViT_5M | 0.7902 | 0.9473 | 0.791 | - | 1.266 | 5.39 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/TinyViT_5M_pretrained.pdparams) |
 | TinyViT_11M | 0.8145 | 0.9578 | 0.815 | - | 2.028 | 11.00 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/TinyViT_11M_pretrained.pdparams) |
 | TinyViT_21M | 0.8310 | 0.9657 | 0.831 | - | 4.268 | 21.20 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/TinyViT_21M_pretrained.pdparams) |
+
+<a name='reference'></a>
+
+<a name="MobileCLIP"></a>
+
+## MobileCLIP 系列
+
+支持 MobileCLIP v1 S0、S1、S2、B 和 B-LT 的图文前向对齐及 ImageNet 分类训练入口。五套官方权重的 CPU float32 图文 Logits 最大绝对误差均小于 `1e-4`。详细转换、训练检查和实测结果见 [MobileCLIP 文档](MobileCLIP.md)。
 
 <a name='reference'></a>
 
