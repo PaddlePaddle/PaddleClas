@@ -118,7 +118,10 @@ class Predictor(object):
             # (exported with paddle>=3.0 and Global.export_with_pir=True).
             config.enable_cinn()
 
-        config.enable_memory_optim()
+        if not os.path.isfile(
+            os.path.join(inference_model_dir, f"{model_prefix}.json")
+        ):
+            config.enable_memory_optim()
         # use zero copy
         config.switch_use_feed_fetch_ops(False)
         predictor = create_predictor(config)
