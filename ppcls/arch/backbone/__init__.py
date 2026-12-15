@@ -797,6 +797,7 @@ from .model_zoo.poolformer import (
     PoolFormer_s36,
     PoolFormer_m36,
     PoolFormer_m48,
+)
 from .model_zoo.tinyvit import TinyViT_5M, TinyViT_11M, TinyViT_21M
 from .model_zoo.focalnet import (
     FocalNet_tiny_srf,
@@ -805,6 +806,7 @@ from .model_zoo.focalnet import (
     FocalNet_small_lrf,
     FocalNet_base_srf,
     FocalNet_base_lrf,
+)
 from .model_zoo.inceptionnext import (
     InceptionNeXt_atto,
     InceptionNeXt_tiny,
