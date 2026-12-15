@@ -27,7 +27,20 @@ from .vision_transformer import DropPath, Identity, Mlp, ones_, trunc_normal_, z
 from ....utils.save_load import load_dygraph_pretrain
 
 
-MODEL_URLS = {}
+MODEL_URLS = {
+    "iformer_small":
+    "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/iformer_small.pdparams",
+    "iformer_small_384":
+    "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/iformer_small_384.pdparams",
+    "iformer_base":
+    "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/iformer_base.pdparams",
+    "iformer_base_384":
+    "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/iformer_base_384.pdparams",
+    "iformer_large":
+    "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/iformer_large.pdparams",
+    "iformer_large_384":
+    "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/iformer_large_384.pdparams",
+}
 
 __all__ = [
     "iformer_small",
@@ -514,9 +527,7 @@ def _load_pretrained(pretrained, model, model_name):
     if pretrained is True and model_name in MODEL_URLS:
         load_dygraph_pretrain(model, MODEL_URLS[model_name])
         return
-    raise ValueError(
-        "No Paddle pretrained URL is available yet; pass a local .pdparams "
-        "path as pretrained instead")
+    raise ValueError("pretrained must be a boolean or a path/URL string")
 
 
 def _build_iformer(model_name,
