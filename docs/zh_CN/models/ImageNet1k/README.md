@@ -36,6 +36,7 @@
     - [PeleeNet](#PeleeNet)
     - [CSPNet](#CSPNet)
     - [YOLO26 系列](#YOLO26)
+    - [InceptionNeXt 系列](#InceptionNeXt)
     - [其他模型](#Others)
   - [3.2 轻量级模型](#CNN_lite)
     - [移动端系列](#Mobile)
@@ -49,22 +50,26 @@
     - [Twins 系列](#Twins)
     - [CSwinTransformer 系列](#CSwinTransformer)
     - [PVTV2 系列](#PVTV2)
+    - [NaFlexViT 系列](#NaFlexViT)
     - [LeViT 系列](#LeViT)
     - [TNT 系列](#TNT)
     - [NextViT 系列](#NextViT)
     - [UniFormer 系列](#UniFormer)
     - [DSNet 系列](#DSNet)
     - [FastViT 系列](#FastViT)
+    - [PoolFormer 系列](#PoolFormer)
+    - [FocalNet 系列](#FocalNet)
   - [4.2 轻量级模型](#Transformer_lite)
     - [MobileViT 系列](#MobileViT)
     - [SwiftFormer 系列](#SwiftFormer)
+    - [TinyViT 系列](#TinyViT)
 - [五、参考文献](#reference)
 
 <a name="Overview"></a>
 
 ## 一、模型库概览图
 
-基于 ImageNet1k 分类数据集，PaddleClas 支持 40 个系列分类网络结构以及对应的 231 个图像分类预训练模型，训练技巧、每个系列网络结构的简单介绍和性能评估将在相应章节展现，下面所有的速度指标评估环境如下：
+基于 ImageNet1k 分类数据集，PaddleClas 支持 41 个系列分类网络结构以及对应的 237 个图像分类预训练模型，训练技巧、每个系列网络结构的简单介绍和性能评估将在相应章节展现，下面所有的速度指标评估环境如下：
 * Arm CPU 的评估环境基于骁龙 855(SD855)。
 * Intel CPU 的评估环境基于 Intel(R) Xeon(R) Gold 6148。
 * GPU 评估环境基于 V100 机器，在 FP32+TensorRT 配置下运行 2100 次测得（去除前 100 次的 warmup 时间）。
@@ -526,6 +531,20 @@ YOLO26 系列模型的精度指标如下表所示，更多介绍可以参考：[
 | YOLO26l-cls | 0.791 | 0.946 | 0.790 | 0.946 | 6.2 | 14.1 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/yolo26l-cls.pdparams) |
 | YOLO26x-cls | 0.799 | 0.950 | 0.799 | 0.950 | 13.6 | 29.6 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/yolo26x-cls.pdparams) |
 
+<a name="InceptionNeXt"></a>
+
+## InceptionNeXt 系列 <sup>[[55](#ref55)]</sup>
+
+InceptionNeXt 系列模型的精度、速度指标如下表所示，更多关于该系列的模型介绍可以参考：[InceptionNeXt 系列模型文档](InceptionNeXt.md)。
+
+| Models | Top1 | Top5 | Reference<br>top1 | Reference<br>top5 | FLOPs<br>(G) | Params<br>(M) | 预训练模型下载地址 |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| InceptionNeXt_atto | 0.7535 | 0.9256 | 0.753 | - | 0.509 | 4.16 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/InceptionNeXt_atto_pretrained.pdparams) |
+| InceptionNeXt_tiny | 0.8245 | 0.9602 | 0.823 | - | 4.207 | 28.07 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/InceptionNeXt_tiny_pretrained.pdparams) |
+| InceptionNeXt_small | 0.8357 | 0.9660 | 0.835 | - | 8.384 | 49.40 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/InceptionNeXt_small_pretrained.pdparams) |
+| InceptionNeXt_base | 0.8403 | 0.9679 | 0.840 | - | 14.878 | 86.71 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/InceptionNeXt_base_pretrained.pdparams) |
+| InceptionNeXt_base_384 | 0.8522 | 0.9744 | 0.852 | - | 43.712 | 86.71 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/InceptionNeXt_base_384_pretrained.pdparams) |
+
 <a name="Others"></a>
 
 ## 其他模型
@@ -778,6 +797,14 @@ DeiT（Data-efficient Image Transformers）系列模型的精度、速度指标�
 
 **注**：与 Reference 的精度差异源于数据预处理不同及未使用蒸馏的 head 作为输出。
 
+<a name="NaFlexViT"></a>
+
+## NaFlexViT 系列
+
+NaFlexViT 系列当前在 PaddleClas 中已补充基础分类主干、ImageNet1k 训练配置以及与 `timm` 权重进行前向对齐的验证脚本。更多介绍可参考：[NaFlexViT 系列模型文档](NaFlexViT.md)。
+
+当前阶段尚未提供预训练权重与最终精度指标，因此模型总览表中暂不列出下载链接与 benchmark 数据。
+
 <a name="TNT"></a>
 
 ## TNT 系列 <sup>[[35](#ref35)]</sup>
@@ -859,6 +886,34 @@ MambaVision 提供 11 个模型规格，模型介绍、配置和使用方法请�
 
 > 以上指标使用转换后的 PaddlePaddle 权重在 ImageNet-1K 验证集上评估，用于验证转换前后的前向一致性，不代表使用 PaddlePaddle 从头训练复现论文精度。
 
+<a name="PoolFormer"></a>
+
+## PoolFormer 系列 <sup>[[55](#ref55)]</sup>
+
+PoolFormer 系列模型的精度、速度指标如下表所示，更多关于该系列的模型介绍可以参考：[PoolFormer 系列模型文档](PoolFormer.md)。
+
+| Models | Top1 | Top5 | Reference<br>top1 | Reference<br>top5 | FLOPs<br>(G) | Params<br>(M) | 预训练模型下载地址 |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| PoolFormer_s12 | 0.7726 | 0.9352 | 0.772 | - | 1.819 | 11.92 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/PoolFormer_s12_pretrained.pdparams) |
+| PoolFormer_s24 | 0.8037 | 0.9501 | 0.803 | - | 3.405 | 21.39 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/PoolFormer_s24_pretrained.pdparams) |
+| PoolFormer_s36 | 0.8135 | 0.9544 | 0.814 | - | 4.991 | 30.86 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/PoolFormer_s36_pretrained.pdparams) |
+| PoolFormer_m36 | 0.8217 | 0.9571 | 0.821 | - | 8.785 | 56.17 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/PoolFormer_m36_pretrained.pdparams) |
+| PoolFormer_m48 | 0.8248 | 0.9597 | 0.825 | - | 11.568 | 73.47 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/PoolFormer_m48_pretrained.pdparams) |
+<a name="FocalNet"></a>
+
+## FocalNet 系列 <sup>[[55](#ref55)]</sup>
+
+FocalNet 系列模型的精度、速度指标如下表所示，更多关于该系列的模型介绍可以参考：[FocalNet 系列模型文档](FocalNet.md)。
+
+| Models | Top1 | Top5 | Reference<br>top1 | Reference<br>top5 | FLOPs<br>(G) | Params<br>(M) | 预训练模型下载地址 |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| FocalNet_tiny_srf | 0.8207 | 0.9594 | 0.821 | - | 4.405 | 28.43 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/FocalNet_tiny_srf_pretrained.pdparams) |
+| FocalNet_tiny_lrf | 0.8208 | 0.9589 | 0.823 | - | 4.477 | 28.65 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/FocalNet_tiny_lrf_pretrained.pdparams) |
+| FocalNet_small_srf | 0.8339 | 0.9643 | 0.834 | - | 8.601 | 49.89 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/FocalNet_small_srf_pretrained.pdparams) |
+| FocalNet_small_lrf | 0.8351 | 0.9648 | 0.835 | - | 8.718 | 50.34 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/FocalNet_small_lrf_pretrained.pdparams) |
+| FocalNet_base_srf | 0.8370 | 0.9658 | 0.837 | - | 15.245 | 88.15 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/FocalNet_base_srf_pretrained.pdparams) |
+| FocalNet_base_lrf | 0.8374 | 0.9662 | 0.839 | - | 15.401 | 88.75 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/FocalNet_base_lrf_pretrained.pdparams) |
+
 <a name="Transformer_lite"></a>
 
 ### 4.2 轻量级模型
@@ -901,6 +956,18 @@ SwiftFormer 系列模型的精度、速度指标如下表所示，更多关于�
 | SwiftFormer_L1    | 0.8091 | 0.9528 | 0.809 | - | 1.609 | 12.1 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/SwiftFormer_L1_paddle.pdparams) |
 | SwiftFormer_L3    | 0.8300 | 0.9617 | 0.830 | - | 4.029 | 28.5 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/SwiftFormer_L3_paddle.pdparams) |
 
+
+<a name="TinyViT"></a>
+
+## TinyViT 系列 <sup>[[55](#ref55)]</sup>
+
+TinyViT 系列模型的精度、速度指标如下表所示，更多关于该系列的模型介绍可以参考：[TinyViT 系列模型文档](TinyViT.md)。
+
+| Models | Top1 | Top5 | Reference<br>top1 | Reference<br>top5 | FLOPs<br>(G) | Params<br>(M) | 预训练模型下载地址 |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| TinyViT_5M | 0.7902 | 0.9473 | 0.791 | - | 1.266 | 5.39 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/TinyViT_5M_pretrained.pdparams) |
+| TinyViT_11M | 0.8145 | 0.9578 | 0.815 | - | 2.028 | 11.00 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/TinyViT_11M_pretrained.pdparams) |
+| TinyViT_21M | 0.8310 | 0.9657 | 0.831 | - | 4.268 | 21.20 | [下载链接](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/TinyViT_21M_pretrained.pdparams) |
 
 <a name='reference'></a>
 
@@ -1014,3 +1081,8 @@ TRANSFORMERS FOR IMAGE RECOGNITION AT SCALE.
 <a name="ref53">[53]</a>MobileOne: An Improved One millisecond Mobile Backbone. arXiv:2206.04040.
 
 <a name="ref54">[54]</a>Abdelrahman Shaker, Muhammad Maaz, Hanoona Rasheed, Salman Khan, Ming-Hsuan Yang, Fahad Shahbaz Khan. SwiftFormer: Efficient Additive Attention for Transformer-based Real-time Mobile Vision Applications.
+
+<a name="ref55">[55]</a>Weihao Yu, Mi Luo, Pan Zhou, Chenyang Si, Yichen Zhou, Xinchao Wang, Jiashi Feng, Shuicheng Yan. MetaFormer Is Actually What You Need for Vision. CVPR 2022.
+<a name="ref55">[55]</a>Kan Wu, Jinnian Zhang, Houwen Peng, Mengchen Liu, Bin Xiao, Jianlong Fu, Lu Yuan. TinyViT: Fast Pretraining Distillation for Small Vision Transformers. ECCV 2022.
+<a name="ref55">[55]</a>Jianwei Yang, Chunyuan Li, Xiyang Dai, Lu Yuan, Jianfeng Gao. Focal Modulation Networks. NeurIPS 2022.
+<a name="ref55">[55]</a>Weihao Yu, Pan Zhou, Shuicheng Yan, Xinchao Wang. InceptionNeXt: When Inception Meets ConvNeXt. CVPR 2024.

@@ -21,6 +21,18 @@ from .legendary_models.mobilenet_v1 import (
     MobileNetV1_x0_75,
     MobileNetV1,
 )
+from .model_zoo.hiera import (
+    hiera_tiny_224,
+    hiera_small_224,
+    hiera_base_224,
+    hiera_base_plus_224,
+    hiera_large_224,
+    hiera_huge_224,
+    hiera_base_16x224,
+    hiera_base_plus_16x224,
+    hiera_large_16x224,
+    hiera_huge_16x224,
+)
 from .legendary_models.mobilenet_v3 import (
     MobileNetV3_small_x0_35,
     MobileNetV3_small_x0_5,
@@ -56,7 +68,13 @@ from .model_zoo.fasternet import (
     FasterNet_L,
 )
 from .model_zoo.starnet import StarNet_S1, StarNet_S2, StarNet_S3, StarNet_S4
-from .model_zoo.mobileone import MobileOne_S0, MobileOne_S1, MobileOne_S2, MobileOne_S3, MobileOne_S4
+from .model_zoo.mobileone import (
+    MobileOne_S0,
+    MobileOne_S1,
+    MobileOne_S2,
+    MobileOne_S3,
+    MobileOne_S4,
+)
 from .legendary_models.resnet import (
     ResNet18,
     ResNet18_vd,
@@ -174,6 +192,9 @@ from .model_zoo.resnest import (
     ResNeSt269,
 )
 from .model_zoo.googlenet import GoogLeNet
+
+from .model_zoo.siglip import vit_base_patch16_siglip_256,vit_base_patch32_siglip_256,vit_large_patch16_siglip_256
+
 from .model_zoo.mobilenet_v2 import (
     MobileNetV2_x0_25,
     MobileNetV2_x0_5,
@@ -193,6 +214,12 @@ from .model_zoo.shufflenet_v2 import (
     ShuffleNetV2_swish,
 )
 from .model_zoo.ghostnet import GhostNet_x0_5, GhostNet_x1_0, GhostNet_x1_3
+from .model_zoo.ghostnet_v3 import (
+    GhostNetV3_x0_5,
+    GhostNetV3_x1_0,
+    GhostNetV3_x1_3,
+    GhostNetV3_x1_6,
+)
 from .model_zoo.alexnet import AlexNet
 from .model_zoo.inception_v4 import InceptionV4
 from .model_zoo.xception import Xception41, Xception65, Xception71
@@ -205,14 +232,171 @@ from .model_zoo.resnext101_wsl import (
 )
 from .model_zoo.squeezenet import SqueezeNet1_0, SqueezeNet1_1
 from .model_zoo.darknet import DarkNet53
-from .model_zoo.regnet import RegNetX_200MF, RegNetX_400MF, RegNetX_600MF, RegNetX_800MF, RegNetX_1600MF, RegNetX_3200MF, RegNetX_4GF, RegNetX_6400MF, RegNetX_8GF, RegNetX_12GF, RegNetX_16GF, RegNetX_32GF, RegNetY_200, RegNetY_400, RegNetY_600, RegNetY_800, RegNetY_1600, RegNetY_3200, RegNetY_4000, RegNetY_6400, RegNetY_8000, RegNetY_12000, RegNetY_16000, RegNetY_32000
+from .model_zoo.regnet import (
+    RegNetX_200MF,
+    RegNetX_400MF,
+    RegNetX_600MF,
+    RegNetX_800MF,
+    RegNetX_1600MF,
+    RegNetX_3200MF,
+    RegNetX_4GF,
+    RegNetX_6400MF,
+    RegNetX_8GF,
+    RegNetX_12GF,
+    RegNetX_16GF,
+    RegNetX_32GF,
+    RegNetY_200,
+    RegNetY_400,
+    RegNetY_600,
+    RegNetY_800,
+    RegNetY_1600,
+    RegNetY_3200,
+    RegNetY_4000,
+    RegNetY_6400,
+    RegNetY_8000,
+    RegNetY_12000,
+    RegNetY_16000,
+    RegNetY_32000,
+)
+from .model_zoo.vision_transformer import (
+    ViT_small_patch16_224,
+    ViT_base_patch16_224,
+    ViT_base_patch16_384,
+    ViT_base_patch32_384,
+    ViT_large_patch16_224,
+    ViT_large_patch16_384,
+    ViT_large_patch32_384,
+)
+from .model_zoo.distilled_vision_transformer import (
+    DeiT_tiny_patch16_224,
+    DeiT_small_patch16_224,
+    DeiT_base_patch16_224,
+    DeiT_tiny_distilled_patch16_224,
+    DeiT_small_distilled_patch16_224,
+    DeiT_base_distilled_patch16_224,
+    DeiT_base_patch16_384,
+    DeiT_base_distilled_patch16_384,
+)
+from .legendary_models.swin_transformer import (
+    SwinTransformer_tiny_patch4_window7_224,
+    SwinTransformer_small_patch4_window7_224,
+    SwinTransformer_base_patch4_window7_224,
+    SwinTransformer_base_patch4_window12_384,
+    SwinTransformer_large_patch4_window7_224,
+    SwinTransformer_large_patch4_window12_384,
+)
+from .model_zoo.swin_transformer_v2 import (
+    SwinTransformerV2_tiny_patch4_window8_256,
+    SwinTransformerV2_small_patch4_window8_256,
+    SwinTransformerV2_base_patch4_window8_256,
+    SwinTransformerV2_tiny_patch4_window16_256,
+    SwinTransformerV2_small_patch4_window16_256,
+    SwinTransformerV2_base_patch4_window16_256,
+    SwinTransformerV2_base_patch4_window24_384,
+    SwinTransformerV2_large_patch4_window16_256,
+    SwinTransformerV2_large_patch4_window24_384,
+)
+from .model_zoo.cswin_transformer import (
+    CSWinTransformer_tiny_224,
+    CSWinTransformer_small_224,
+    CSWinTransformer_base_224,
+    CSWinTransformer_large_224,
+    CSWinTransformer_base_384,
+    CSWinTransformer_large_384,
+)
+from .model_zoo.regnet import (
+    RegNetX_200MF,
+    RegNetX_400MF,
+    RegNetX_600MF,
+    RegNetX_800MF,
+    RegNetX_1600MF,
+    RegNetX_3200MF,
+    RegNetX_4GF,
+    RegNetX_6400MF,
+    RegNetX_8GF,
+    RegNetX_12GF,
+    RegNetX_16GF,
+    RegNetX_32GF,
+    RegNetY_200,
+    RegNetY_400,
+    RegNetY_600,
+    RegNetY_800,
+    RegNetY_1600,
+    RegNetY_3200,
+    RegNetY_4000,
+    RegNetY_6400,
+    RegNetY_8000,
+    RegNetY_12000,
+    RegNetY_16000,
+    RegNetY_32000,
+)
 from .model_zoo.yolo26 import YOLO26n, YOLO26s, YOLO26m, YOLO26l, YOLO26x
-from .model_zoo.vision_transformer import ViT_small_patch16_224, ViT_base_patch16_224, ViT_base_patch16_384, ViT_base_patch32_384, ViT_large_patch16_224, ViT_large_patch16_384, ViT_large_patch32_384
-from .model_zoo.distilled_vision_transformer import DeiT_tiny_patch16_224, DeiT_small_patch16_224, DeiT_base_patch16_224, DeiT_tiny_distilled_patch16_224, DeiT_small_distilled_patch16_224, DeiT_base_distilled_patch16_224, DeiT_base_patch16_384, DeiT_base_distilled_patch16_384
-from .model_zoo.deit3_vision_transformer import DeiT3_small_patch16_224, DeiT3_base_patch16_384, DeiT3_small_patch16_384, DeiT3_large_patch16_384, DeiT3_base_patch16_224, DeiT3_huge_patch14_224, DeiT3_medium_patch16_224, DeiT3_large_patch16_224
-from .legendary_models.swin_transformer import SwinTransformer_tiny_patch4_window7_224, SwinTransformer_small_patch4_window7_224, SwinTransformer_base_patch4_window7_224, SwinTransformer_base_patch4_window12_384, SwinTransformer_large_patch4_window7_224, SwinTransformer_large_patch4_window12_384
-from .model_zoo.swin_transformer_v2 import SwinTransformerV2_tiny_patch4_window8_256, SwinTransformerV2_small_patch4_window8_256, SwinTransformerV2_base_patch4_window8_256, SwinTransformerV2_tiny_patch4_window16_256, SwinTransformerV2_small_patch4_window16_256, SwinTransformerV2_base_patch4_window16_256, SwinTransformerV2_base_patch4_window24_384, SwinTransformerV2_large_patch4_window16_256, SwinTransformerV2_large_patch4_window24_384
-from .model_zoo.cswin_transformer import CSWinTransformer_tiny_224, CSWinTransformer_small_224, CSWinTransformer_base_224, CSWinTransformer_large_224, CSWinTransformer_base_384, CSWinTransformer_large_384
+from .model_zoo.vision_transformer import (
+    ViT_small_patch16_224,
+    ViT_base_patch16_224,
+    ViT_base_patch16_384,
+    ViT_base_patch32_384,
+    ViT_large_patch16_224,
+    ViT_large_patch16_384,
+    ViT_large_patch32_384,
+)
+from .model_zoo.naflexvit import (
+    naflexvit_base_patch16_gap,
+    naflexvit_base_patch16_par_gap,
+    naflexvit_base_patch16_parfac_gap,
+)
+from .model_zoo.csatv2 import (
+    CSATv2_512,
+    CSATv2_21m_512,
+    CSATv2_21m_640,
+)
+from .model_zoo.distilled_vision_transformer import (
+    DeiT_tiny_patch16_224,
+    DeiT_small_patch16_224,
+    DeiT_base_patch16_224,
+    DeiT_tiny_distilled_patch16_224,
+    DeiT_small_distilled_patch16_224,
+    DeiT_base_distilled_patch16_224,
+    DeiT_base_patch16_384,
+    DeiT_base_distilled_patch16_384,
+)
+from .model_zoo.deit3_vision_transformer import (
+    DeiT3_small_patch16_224,
+    DeiT3_base_patch16_384,
+    DeiT3_small_patch16_384,
+    DeiT3_large_patch16_384,
+    DeiT3_base_patch16_224,
+    DeiT3_huge_patch14_224,
+    DeiT3_medium_patch16_224,
+    DeiT3_large_patch16_224,
+)
+from .legendary_models.swin_transformer import (
+    SwinTransformer_tiny_patch4_window7_224,
+    SwinTransformer_small_patch4_window7_224,
+    SwinTransformer_base_patch4_window7_224,
+    SwinTransformer_base_patch4_window12_384,
+    SwinTransformer_large_patch4_window7_224,
+    SwinTransformer_large_patch4_window12_384,
+)
+from .model_zoo.swin_transformer_v2 import (
+    SwinTransformerV2_tiny_patch4_window8_256,
+    SwinTransformerV2_small_patch4_window8_256,
+    SwinTransformerV2_base_patch4_window8_256,
+    SwinTransformerV2_tiny_patch4_window16_256,
+    SwinTransformerV2_small_patch4_window16_256,
+    SwinTransformerV2_base_patch4_window16_256,
+    SwinTransformerV2_base_patch4_window24_384,
+    SwinTransformerV2_large_patch4_window16_256,
+    SwinTransformerV2_large_patch4_window24_384,
+)
+from .model_zoo.cswin_transformer import (
+    CSWinTransformer_tiny_224,
+    CSWinTransformer_small_224,
+    CSWinTransformer_base_224,
+    CSWinTransformer_large_224,
+    CSWinTransformer_base_384,
+    CSWinTransformer_large_384,
+)
 from .model_zoo.mixnet import MixNet_S, MixNet_M, MixNet_L
 from .model_zoo.rexnet import ReXNet_1_0, ReXNet_1_3, ReXNet_1_5, ReXNet_2_0, ReXNet_3_0
 from .model_zoo.twins import (
@@ -266,9 +450,84 @@ from .model_zoo.repvgg import (
 )
 from .model_zoo.van import VAN_B0, VAN_B1, VAN_B2, VAN_B3
 from .model_zoo.peleenet import PeleeNet
-from .model_zoo.foundation_vit import CLIP_vit_base_patch32_224, CLIP_vit_base_patch16_224, CLIP_vit_large_patch14_336, CLIP_vit_large_patch14_224, BEiTv2_vit_base_patch16_224, BEiTv2_vit_large_patch16_224, CAE_vit_base_patch16_224, EVA_vit_giant_patch14, MOCOV3_vit_small, MOCOV3_vit_base, MAE_vit_huge_patch14, MAE_vit_large_patch16, MAE_vit_base_patch16
-from .model_zoo.convnext import  ConvNeXt_tiny, ConvNeXt_small, ConvNeXt_base_224, ConvNeXt_base_384, ConvNeXt_large_224, ConvNeXt_large_384, ConvNeXtV2_atto, ConvNeXtV2_femto, ConvNeXtV2_pico, ConvNeXtV2_nano, ConvNeXtV2_tiny, ConvNeXtV2_base, ConvNeXtV2_large, ConvNeXtV2_huge
-from .model_zoo.nextvit import NextViT_small_224, NextViT_base_224, NextViT_large_224, NextViT_small_384, NextViT_base_384, NextViT_large_384
+from .model_zoo.foundation_vit import (
+    CLIP_vit_base_patch32_224,
+    CLIP_vit_base_patch16_224,
+    CLIP_vit_large_patch14_336,
+    CLIP_vit_large_patch14_224,
+    BEiTv2_vit_base_patch16_224,
+    BEiTv2_vit_large_patch16_224,
+    CAE_vit_base_patch16_224,
+    EVA_vit_giant_patch14,
+    MOCOV3_vit_small,
+    MOCOV3_vit_base,
+    MAE_vit_huge_patch14,
+    MAE_vit_large_patch16,
+    MAE_vit_base_patch16,
+)
+from .model_zoo.convnext import (
+    ConvNeXt_tiny,
+    ConvNeXt_small,
+    ConvNeXt_base_224,
+    ConvNeXt_base_384,
+    ConvNeXt_large_224,
+    ConvNeXt_large_384,
+    ConvNeXtV2_atto,
+    ConvNeXtV2_femto,
+    ConvNeXtV2_pico,
+    ConvNeXtV2_nano,
+    ConvNeXtV2_tiny,
+    ConvNeXtV2_base,
+    ConvNeXtV2_large,
+    ConvNeXtV2_huge,
+)
+from .model_zoo.nextvit import (
+    NextViT_small_224,
+    NextViT_base_224,
+    NextViT_large_224,
+    NextViT_small_384,
+    NextViT_base_384,
+    NextViT_large_384,
+)
+from .model_zoo.foundation_vit import (
+    CLIP_vit_base_patch32_224,
+    CLIP_vit_base_patch16_224,
+    CLIP_vit_large_patch14_336,
+    CLIP_vit_large_patch14_224,
+    BEiTv2_vit_base_patch16_224,
+    BEiTv2_vit_large_patch16_224,
+    CAE_vit_base_patch16_224,
+    EVA_vit_giant_patch14,
+    MOCOV3_vit_small,
+    MOCOV3_vit_base,
+    MAE_vit_huge_patch14,
+    MAE_vit_large_patch16,
+    MAE_vit_base_patch16,
+)
+from .model_zoo.convnext import (
+    ConvNeXt_tiny,
+    ConvNeXt_small,
+    ConvNeXt_base_224,
+    ConvNeXt_base_384,
+    ConvNeXt_large_224,
+    ConvNeXt_large_384,
+    ConvNeXtV2_atto,
+    ConvNeXtV2_femto,
+    ConvNeXtV2_pico,
+    ConvNeXtV2_nano,
+    ConvNeXtV2_tiny,
+    ConvNeXtV2_base,
+    ConvNeXtV2_large,
+    ConvNeXtV2_huge,
+)
+from .model_zoo.nextvit import (
+    NextViT_small_224,
+    NextViT_base_224,
+    NextViT_large_224,
+    NextViT_small_384,
+    NextViT_base_384,
+    NextViT_large_384,
+)
 from .model_zoo.cae import cae_base_patch16_224, cae_large_patch16_224
 from .model_zoo.cvt import CvT_13_224, CvT_13_384, CvT_21_224, CvT_21_384, CvT_W24_384
 from .model_zoo.micronet import MicroNet_M0, MicroNet_M1, MicroNet_M2, MicroNet_M3
@@ -301,8 +560,67 @@ from .model_zoo.mobilevit_v3 import (
     MobileViTV3_x1_0,
 )
 from .model_zoo.svtrnet import SVTR_tiny, SVTR_base, SVTR_large
-from .model_zoo.efficientformer_v2 import EfficientFormerV2, EfficientFormerV2_S0, EfficientFormerV2_S1, EfficientFormerV2_S2, EfficientFormerV2_L
-from .model_zoo.mvitv2 import  MViTv2_tiny, MViTv2_small, MViTv2_base, MViTv2_large, MViTv2_small_cls, MViTv2_base_cls, MViTv2_large_cls, MViTv2_huge_cls
+from .model_zoo.xcit import (
+    XCiT_nano_12_p16_224,
+    XCiT_nano_12_p16_224_distilled,
+    XCiT_nano_12_p16_384_distilled,
+    XCiT_tiny_12_p16_224,
+    XCiT_tiny_12_p16_224_distilled,
+    XCiT_tiny_12_p16_384_distilled,
+    XCiT_tiny_24_p16_224,
+    XCiT_tiny_24_p16_224_distilled,
+    XCiT_tiny_24_p16_384_distilled,
+    XCiT_small_12_p16_224,
+    XCiT_small_12_p16_224_distilled,
+    XCiT_small_12_p16_384_distilled,
+    XCiT_small_24_p16_224,
+    XCiT_small_24_p16_224_distilled,
+    XCiT_small_24_p16_384_distilled,
+    XCiT_medium_24_p16_224,
+    XCiT_medium_24_p16_224_distilled,
+    XCiT_medium_24_p16_384_distilled,
+    XCiT_large_24_p16_224,
+    XCiT_large_24_p16_224_distilled,
+    XCiT_large_24_p16_384_distilled,
+    XCiT_nano_12_p8_224,
+    XCiT_nano_12_p8_224_distilled,
+    XCiT_nano_12_p8_384_distilled,
+    XCiT_tiny_12_p8_224,
+    XCiT_tiny_12_p8_224_distilled,
+    XCiT_tiny_12_p8_384_distilled,
+    XCiT_tiny_24_p8_224,
+    XCiT_tiny_24_p8_224_distilled,
+    XCiT_tiny_24_p8_384_distilled,
+    XCiT_small_12_p8_224,
+    XCiT_small_12_p8_224_distilled,
+    XCiT_small_12_p8_384_distilled,
+    XCiT_small_24_p8_224,
+    XCiT_small_24_p8_224_distilled,
+    XCiT_small_24_p8_384_distilled,
+    XCiT_medium_24_p8_224,
+    XCiT_medium_24_p8_224_distilled,
+    XCiT_medium_24_p8_384_distilled,
+    XCiT_large_24_p8_224,
+    XCiT_large_24_p8_224_distilled,
+    XCiT_large_24_p8_384_distilled,
+)
+from .model_zoo.efficientformer_v2 import (
+    EfficientFormerV2,
+    EfficientFormerV2_S0,
+    EfficientFormerV2_S1,
+    EfficientFormerV2_S2,
+    EfficientFormerV2_L,
+)
+from .model_zoo.mvitv2 import (
+    MViTv2_tiny,
+    MViTv2_small,
+    MViTv2_base,
+    MViTv2_large,
+    MViTv2_small_cls,
+    MViTv2_base_cls,
+    MViTv2_large_cls,
+    MViTv2_huge_cls,
+)
 
 from .variant_models.resnet_variant import ResNet50_last_stage_stride1
 from .variant_models.resnet_variant import ResNet50_adaptive_max_pool2d
@@ -329,11 +647,173 @@ from .model_zoo.adaface_ir_net import (
     AdaFace_IR_SE_200,
 )
 from .model_zoo.wideresnet import WideResNet
+from .model_zoo.uniformer import (
+    UniFormer_small,
+    UniFormer_small_plus,
+    UniFormer_small_plus_dim64,
+    UniFormer_base,
+    UniFormer_base_ls,
+)
+from .model_zoo.iformer import (
+    iformer_small,
+    iformer_small_384,
+    iformer_base,
+    iformer_base_384,
+    iformer_large,
+    iformer_large_384,
+)
+from .model_zoo.yolo11 import (
+    YOLO11_cls_n,
+    YOLO11_cls_s,
+    YOLO11_cls_m,
+    YOLO11_cls_l,
+    YOLO11_cls_x,
+)
+from .model_zoo.maxxvit import (
+    MaxxVit,
+    create_maxvit,
+    create_coatnet,
+    MaxViT_tiny_tf_224,
+    MaxViT_tiny_tf_384,
+    MaxViT_tiny_tf_512,
+    MaxViT_small_tf_224,
+    MaxViT_small_tf_384,
+    MaxViT_small_tf_512,
+    MaxViT_base_tf_224,
+    MaxViT_base_tf_384,
+    MaxViT_base_tf_512,
+    MaxViT_large_tf_224,
+    MaxViT_large_tf_384,
+    MaxViT_large_tf_512,
+    CoAtNet_0_rw_224,
+    CoAtNet_1_rw_224,
+    CoAtNet_bn_0_rw_224,
+    CoAtNet_nano_rw_224,
+    CoAtNet_rmlp_1_rw_224,
+    CoAtNet_rmlp_2_rw_224,
+    CoAtNet_rmlp_nano_rw_224,
+)
 from .model_zoo.uniformer import UniFormer_small, UniFormer_small_plus, UniFormer_small_plus_dim64, UniFormer_base, UniFormer_base_ls
+from .model_zoo.metaclip import MetaCLIP_B_16
+from .model_zoo.eva02 import EVA02_tiny_patch14_336, EVA02_small_patch14_336, EVA02_base_patch14_448, EVA02_large_patch14_448
 from .model_zoo.efficientvit import Efficientvit_B0, Efficientvit_B1, Efficientvit_B2, Efficientvit_B3, Efficientvit_L1, Efficientvit_L2, Efficientvit_L3
 from .model_zoo.fastvit import FastViT_T8, FastViT_T12, FastViT_SA12, FastViT_SA24, FastViT_SA36, FastViT_MA36
 from .model_zoo.edgenext import EdgeNeXt_XX_Small, EdgeNeXt_X_Small, EdgeNeXt_Small, EdgeNeXt_Base
 from .model_zoo.swiftformer import SwiftFormer_XS, SwiftFormer_S, SwiftFormer_L1, SwiftFormer_L3
+from .model_zoo.uniformer import (
+    UniFormer_small,
+    UniFormer_small_plus,
+    UniFormer_small_plus_dim64,
+    UniFormer_base,
+    UniFormer_base_ls,
+)
+from .model_zoo.efficientvit import (
+    Efficientvit_B0,
+    Efficientvit_B1,
+    Efficientvit_B2,
+    Efficientvit_B3,
+    Efficientvit_L1,
+    Efficientvit_L2,
+    Efficientvit_L3,
+)
+from .model_zoo.fastvit import (
+    FastViT_T8,
+    FastViT_T12,
+    FastViT_SA12,
+    FastViT_SA24,
+    FastViT_SA36,
+    FastViT_MA36,
+)
+from .model_zoo.edgenext import (
+    EdgeNeXt_XX_Small,
+    EdgeNeXt_X_Small,
+    EdgeNeXt_Small,
+    EdgeNeXt_Base,
+)
+from .model_zoo.swiftformer import (
+    SwiftFormer_XS,
+    SwiftFormer_S,
+    SwiftFormer_L1,
+    SwiftFormer_L3,
+)
+from .model_zoo.lowformer import (
+    LowFormer_b0,
+    LowFormer_b1,
+    LowFormer_b15,
+    LowFormer_b3,
+    LowFormer_e1,
+    LowFormer_e2,
+    LowFormer_e3,
+)
+from .model_zoo.efficientvit import (
+    Efficientvit_B0,
+    Efficientvit_B1,
+    Efficientvit_B2,
+    Efficientvit_B3,
+    Efficientvit_L1,
+    Efficientvit_L2,
+    Efficientvit_L3,
+)
+from .model_zoo.fastvit import (
+    FastViT_T8,
+    FastViT_T12,
+    FastViT_SA12,
+    FastViT_SA24,
+    FastViT_SA36,
+    FastViT_MA36,
+)
+from .model_zoo.edgenext import (
+    EdgeNeXt_XX_Small,
+    EdgeNeXt_X_Small,
+    EdgeNeXt_Small,
+    EdgeNeXt_Base,
+)
+from .model_zoo.swiftformer import (
+    SwiftFormer_XS,
+    SwiftFormer_S,
+    SwiftFormer_L1,
+    SwiftFormer_L3,
+)
+from .model_zoo.cpubone import (
+    CPUBone_nano,
+    CPUBone_t0,
+    CPUBone_s0,
+    CPUBone_b0_bfrobust,
+    CPUBone_b1_bfrobust,
+    CPUBone_b1_dwnorm,
+    CPUBone_b2_bfrobust,
+    CPUBone_b2pt5_dwnorm,
+    CPUBone_b3,
+)
+from .model_zoo.shvit import (
+    SHViT_S1,
+    SHViT_S2,
+    SHViT_S3,
+    SHViT_S4,
+)
+from .model_zoo.poolformer import (
+    PoolFormer_s12,
+    PoolFormer_s24,
+    PoolFormer_s36,
+    PoolFormer_m36,
+    PoolFormer_m48,
+)
+from .model_zoo.tinyvit import TinyViT_5M, TinyViT_11M, TinyViT_21M
+from .model_zoo.focalnet import (
+    FocalNet_tiny_srf,
+    FocalNet_tiny_lrf,
+    FocalNet_small_srf,
+    FocalNet_small_lrf,
+    FocalNet_base_srf,
+    FocalNet_base_lrf,
+)
+from .model_zoo.inceptionnext import (
+    InceptionNeXt_atto,
+    InceptionNeXt_tiny,
+    InceptionNeXt_small,
+    InceptionNeXt_base,
+    InceptionNeXt_base_384,
+)
 
 from .model_zoo.mambavision import (
     MambaVision_T, MambaVision_T2, MambaVision_S, MambaVision_B,
