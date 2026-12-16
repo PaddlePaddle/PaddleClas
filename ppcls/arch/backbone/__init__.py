@@ -658,6 +658,14 @@ from .model_zoo.uniformer import (
     UniFormer_base,
     UniFormer_base_ls,
 )
+from .model_zoo.iformer import (
+    iformer_small,
+    iformer_small_384,
+    iformer_base,
+    iformer_base_384,
+    iformer_large,
+    iformer_large_384,
+)
 from .model_zoo.yolo11 import (
     YOLO11_cls_n,
     YOLO11_cls_s,
@@ -847,6 +855,19 @@ from .model_zoo.inceptionnext import (
     InceptionNeXt_base_384,
 )
 
+from .model_zoo.mambavision import (
+    MambaVision_T,
+    MambaVision_T2,
+    MambaVision_S,
+    MambaVision_B,
+    MambaVision_B_21K,
+    MambaVision_L,
+    MambaVision_L_21K,
+    MambaVision_L2,
+    MambaVision_L2_512_21K,
+    MambaVision_L3_256_21K,
+    MambaVision_L3_512_21K,
+)
 from .model_zoo.mobileclip import (
     MobileCLIP_S0,
     MobileCLIP_S1,
