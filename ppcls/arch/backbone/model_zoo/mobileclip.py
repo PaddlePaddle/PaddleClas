@@ -14,7 +14,7 @@
 #
 # Copyright (C) 2024 Apple Inc. All Rights Reserved.
 # Adapted for Paddle from apple-aiml-research/ml-mobileclip.
-# See docs/zh_CN/models/ImageNet1k/MobileCLIP/licenses for licenses.
+# See docs/zh_CN/models/ImageNet1k/MobileCLIP_THIRD_PARTY_LICENSES.txt.
 """MobileCLIP v1 image and text encoders."""
 
 import math
@@ -37,6 +37,31 @@ __all__ = [
     "MobileCLIP_B",
     "MobileCLIP_B_LT",
 ]
+
+
+# Converted image encoders; the classification head is initialized separately.
+MODEL_URLS = {
+    "mobileclip_s0": (
+        "https://github.com/yqf66/PaddleClas/releases/download/mobileclip-v1-paddle-weights/"
+        "mobileclip_s0_image.pdparams"
+    ),
+    "mobileclip_s1": (
+        "https://github.com/yqf66/PaddleClas/releases/download/mobileclip-v1-paddle-weights/"
+        "mobileclip_s1_image.pdparams"
+    ),
+    "mobileclip_s2": (
+        "https://github.com/yqf66/PaddleClas/releases/download/mobileclip-v1-paddle-weights/"
+        "mobileclip_s2_image.pdparams"
+    ),
+    "mobileclip_b": (
+        "https://github.com/yqf66/PaddleClas/releases/download/mobileclip-v1-paddle-weights/"
+        "mobileclip_b_image.pdparams"
+    ),
+    "mobileclip_blt": (
+        "https://github.com/yqf66/PaddleClas/releases/download/mobileclip-v1-paddle-weights/"
+        "mobileclip_blt_image.pdparams"
+    ),
+}
 
 _VARIANTS = {
     "mobileclip_s0": ([2, 6, 10, 2], [64, 128, 256, 512], 4, 256),
@@ -400,10 +425,10 @@ def _classifier(variant, pretrained=False, use_ssld=False, **kwargs):
     model = _MobileCLIPClassifier(variant, **kwargs)
     if pretrained is False:
         return model
-    if isinstance(pretrained, str):
+    if pretrained is True:
+        load_dygraph_pretrain(model, MODEL_URLS[variant], use_ssld=use_ssld)
+    elif isinstance(pretrained, str):
         load_dygraph_pretrain(model, pretrained, use_ssld=use_ssld)
-    elif pretrained is True:
-        raise ValueError("Pass the converted image encoder .pdparams path.")
     else:
         raise RuntimeError("pretrained must be a string or boolean.")
     return model

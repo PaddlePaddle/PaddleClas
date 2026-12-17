@@ -118,6 +118,10 @@ class Predictor(object):
             # (exported with paddle>=3.0 and Global.export_with_pir=True).
             config.enable_cinn()
 
+        # enable_memory_optim requests the legacy memory_optimize_pass. With
+        # PIR (.json) models it can fail during create_predictor with
+        # "Not find predictor_id ... and pass_name memory_optimize_pass".
+        # Keep this optimization for legacy (.pdmodel) models only.
         if not os.path.isfile(
             os.path.join(inference_model_dir, f"{model_prefix}.json")
         ):

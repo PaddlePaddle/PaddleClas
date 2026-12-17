@@ -976,7 +976,7 @@ TinyViT 系列模型的精度、速度指标如下表所示，更多关于该系
 
 ## MobileCLIP 系列
 
-支持 MobileCLIP v1 S0、S1、S2、B 和 B-LT 的图文前向对齐及 ImageNet 分类训练入口。五套官方权重的 CPU float32 图文 Logits 最大绝对误差均小于 `1e-4`。详细转换、训练检查和实测结果见 [MobileCLIP 文档](MobileCLIP.md)。
+支持 MobileCLIP v1 S0、S1、S2、B 和 B-LT 的图文前向对齐及 ImageNet 分类训练入口。五套官方权重的 CPU float32 图文 Logits 最大绝对误差均小于 `1e-4`。预训练权重支持 `pretrained=True` 自动下载，下载链接、转换说明、训练检查和实测结果见 [MobileCLIP 文档](MobileCLIP.md)。
 
 <a name='reference'></a>
 

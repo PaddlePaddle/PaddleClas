@@ -12,29 +12,38 @@
 
 分类模型使用 PaddleClas 的训练、评估和导出入口，`class_num=0` 返回图像特征，`class_num>0` 添加分类头。完整图文模型通过 `MobileCLIP` 类提供。
 
-## 权重转换
+## 预训练权重
 
-下载[官方权重](https://github.com/apple-aiml-research/ml-mobileclip/blob/main/get_pretrained_models.sh)，准备官方 PyTorch 环境和 PaddleClas 环境。转换分两步执行，可使用不同的 Python 环境。
+五个分类模型均支持 `pretrained=True`，通过 PaddleClas 公共的 `load_dygraph_pretrain` 下载并加载对应图像编码器；也可以传入本地 `.pdparams` 路径。权重由 Apple 官方第一代 checkpoint 转换，采用已融合的推理结构，输出 512 维图像特征。
 
-在 PyTorch 环境导出融合权重和参考输出：
+| PaddleClas 模型名 | 图像编码器权重 |
+| --- | --- |
+| MobileCLIP_S0 | [mobileclip_s0_image.pdparams](https://github.com/yqf66/PaddleClas/releases/download/mobileclip-v1-paddle-weights/mobileclip_s0_image.pdparams) |
+| MobileCLIP_S1 | [mobileclip_s1_image.pdparams](https://github.com/yqf66/PaddleClas/releases/download/mobileclip-v1-paddle-weights/mobileclip_s1_image.pdparams) |
+| MobileCLIP_S2 | [mobileclip_s2_image.pdparams](https://github.com/yqf66/PaddleClas/releases/download/mobileclip-v1-paddle-weights/mobileclip_s2_image.pdparams) |
+| MobileCLIP_B | [mobileclip_b_image.pdparams](https://github.com/yqf66/PaddleClas/releases/download/mobileclip-v1-paddle-weights/mobileclip_b_image.pdparams) |
+| MobileCLIP_B_LT | [mobileclip_blt_image.pdparams](https://github.com/yqf66/PaddleClas/releases/download/mobileclip-v1-paddle-weights/mobileclip_blt_image.pdparams) |
 
-```bash
-python tools/convert_mobileclip.py --stage export \
-  --torch-repo ../ml-mobileclip \
-  --checkpoint checkpoints/mobileclip_s0.pt \
-  --model mobileclip_s0 --output-dir output/mobileclip
+[权重发布页](https://github.com/yqf66/PaddleClas/releases/tag/mobileclip-v1-paddle-weights)同时提供 SHA256 校验值及许可说明，方便下载核验和维护者转存。权重保留 Apple ML Research Model License，完整条款见 [第三方许可文件](MobileCLIP_THIRD_PARTY_LICENSES.txt)。
+
+```python
+from ppcls.arch.backbone import MobileCLIP_S0
+from ppcls.utils import logger
+
+logger.init_logger()
+# 下载图像编码器预训练权重，返回 512 维特征。
+model = MobileCLIP_S0(pretrained=True, class_num=0)
+# 使用本地权重，并为 1000 类分类任务添加随机初始化的分类头。
+classifier = MobileCLIP_S0(pretrained="mobileclip_s0_image.pdparams", class_num=1000)
 ```
 
-在 Paddle 环境转换并验证：
+这些 checkpoint 不包含训练好的 ImageNet 分类头；`class_num>0` 时分类头需要训练。它们不能直接用于包含文本编码器的完整 `MobileCLIP` 图文模型。`pretrained=False` 从随机参数开始初始化。
 
-```bash
-OMP_NUM_THREADS=4 python tools/convert_mobileclip.py --stage convert \
-  --model mobileclip_s0 --output-dir output/mobileclip
-```
+## 权重转换说明
 
-其余型号替换为 `mobileclip_s1`、`mobileclip_s2`、`mobileclip_b` 或 `mobileclip_blt`。输出目录中包含完整图文权重 `<model>.pdparams`、用于分类骨干初始化的 `<model>_image.pdparams`，以及对齐结果 `alignment.json`。
+转换先在官方 PyTorch 环境中融合推理分支，再映射参数名称和形状，仅转置 Linear 权重，图文投影参数保留原布局。图像编码器权重只保留 `image_encoder.*` 参数。完整图文 checkpoint 还包含文本编码器和温度参数，需与本实现的变体匹配。
 
-脚本严格检查参数名称和形状，仅转置 Linear 权重；图文投影参数保留原布局。使用相同的 NumPy 随机输入，比较原始特征、归一化特征、温度参数和双向图文 Logits，最大绝对误差必须小于 `1e-4`。
+已转换权重使用相同 NumPy 随机输入核对原始特征、归一化特征、温度参数和双向图文 Logits，最大绝对误差小于 `1e-4`。实测结果见下文。
 
 ## 训练与导出
 
@@ -42,7 +51,7 @@ OMP_NUM_THREADS=4 python tools/convert_mobileclip.py --stage convert \
 
 ```bash
 python tools/train.py -c ppcls/configs/MobileCLIP/MobileCLIP_S0.yaml \
-  -o Arch.pretrained=output/mobileclip/mobileclip_s0/mobileclip_s0_image.pdparams
+  -o Arch.pretrained=True
 ```
 
 `Arch.pretrained` 通过公共权重加载工具初始化图像编码器，分类头从随机参数开始训练。恢复分类训练使用标准 `Global.checkpoints`。评估和导出使用训练得到的分类权重：
@@ -57,9 +66,11 @@ python tools/export_model.py -c ppcls/configs/MobileCLIP/MobileCLIP_S0.yaml \
 
 TIPC 配置位于 `test_tipc/configs/MobileCLIP`，使用仓库现有 TIPC 流程执行。
 
+部署预测时，`deploy/utils/predictor.py` 仅对旧格式 `.pdmodel` 启用 `enable_memory_optim()`。该接口请求旧推理图的 `memory_optimize_pass`；在已验证的 Paddle PIR 环境中，对 `.json` 模型启用它会在 `create_predictor` 阶段报 `Not find predictor_id ... and pass_name memory_optimize_pass`。跳过该旧优化使 PIR 导出模型能够创建预测器，旧格式模型继续使用原有设置。
+
 ## 图文推理
 
-图像输入为 RGB、NCHW、float32，像素范围 `[0, 1]`。预处理采用双线性等比缩放和中心裁剪，不使用 CLIP 的 mean/std。文本输入为官方 OpenCLIP tokenizer 产生的 int64 token IDs，默认长度为 77。
+此入口需要与变体匹配的完整图文 checkpoint，不能使用上表的 `_image.pdparams`。图像输入为 RGB、NCHW、float32，像素范围 `[0, 1]`。预处理采用双线性等比缩放和中心裁剪，不使用 CLIP 的 mean/std。文本输入为官方 OpenCLIP tokenizer 产生的 int64 token IDs，默认长度为 77。
 
 ```python
 import paddle
@@ -67,7 +78,7 @@ from ppcls.arch.backbone.model_zoo.mobileclip import MobileCLIP
 
 model = MobileCLIP("mobileclip_s0")
 model.set_state_dict(paddle.load(
-    "output/mobileclip/mobileclip_s0/mobileclip_s0.pdparams"))
+    "path/to/mobileclip_s0.pdparams"))
 model.eval()
 with paddle.no_grad():
     image_features, text_features, scale = model(images, tokens)
@@ -92,4 +103,4 @@ CPU float32 环境：Paddle `3.4.0.dev20260228`、PyTorch `2.5.1`、timm `0.9.16
 
 小样本训练仅验证可训练性；完整 ImageNet 精度和 GPU、AMP、多卡 TIPC 尚未验证。
 
-上游许可证和第三方声明见 [MobileCLIP/licenses](MobileCLIP/licenses)。
+上游 MIT 许可正文、Apple 原版权声明、实际移植代码涉及的第三方声明以及权重协议见 [MobileCLIP 第三方许可文件](MobileCLIP_THIRD_PARTY_LICENSES.txt)。该文件列明各声明对应的源码，未移植的 DataComp 与 Dataset Reinforcement 数据集训练代码条目已移除。
