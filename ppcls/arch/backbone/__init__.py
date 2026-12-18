@@ -694,6 +694,7 @@ from .model_zoo.maxxvit import (
     CoAtNet_rmlp_nano_rw_224,
 )
 from .model_zoo.uniformer import UniFormer_small, UniFormer_small_plus, UniFormer_small_plus_dim64, UniFormer_base, UniFormer_base_ls
+from .model_zoo.mobileclip import MobileCLIP2_S0, MobileCLIP2_S2, MobileCLIP2_S3, MobileCLIP2_S4, MobileCLIP2_B, MobileCLIP2_L14
 from .model_zoo.metaclip import MetaCLIP_B_16
 from .model_zoo.eva02 import EVA02_tiny_patch14_336, EVA02_small_patch14_336, EVA02_base_patch14_448, EVA02_large_patch14_448
 from .model_zoo.efficientvit import Efficientvit_B0, Efficientvit_B1, Efficientvit_B2, Efficientvit_B3, Efficientvit_L1, Efficientvit_L2, Efficientvit_L3
