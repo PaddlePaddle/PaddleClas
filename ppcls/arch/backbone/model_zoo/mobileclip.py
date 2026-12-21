@@ -42,23 +42,23 @@ __all__ = [
 # Converted image encoders; the classification head is initialized separately.
 MODEL_URLS = {
     "mobileclip_s0": (
-        "https://github.com/yqf66/PaddleClas/releases/download/mobileclip-v1-paddle-weights/"
+        "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/"
         "mobileclip_s0_image.pdparams"
     ),
     "mobileclip_s1": (
-        "https://github.com/yqf66/PaddleClas/releases/download/mobileclip-v1-paddle-weights/"
+        "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/"
         "mobileclip_s1_image.pdparams"
     ),
     "mobileclip_s2": (
-        "https://github.com/yqf66/PaddleClas/releases/download/mobileclip-v1-paddle-weights/"
+        "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/"
         "mobileclip_s2_image.pdparams"
     ),
     "mobileclip_b": (
-        "https://github.com/yqf66/PaddleClas/releases/download/mobileclip-v1-paddle-weights/"
+        "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/"
         "mobileclip_b_image.pdparams"
     ),
     "mobileclip_blt": (
-        "https://github.com/yqf66/PaddleClas/releases/download/mobileclip-v1-paddle-weights/"
+        "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/"
         "mobileclip_blt_image.pdparams"
     ),
 }

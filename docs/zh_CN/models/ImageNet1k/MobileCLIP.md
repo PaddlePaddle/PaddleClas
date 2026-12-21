@@ -18,13 +18,23 @@
 
 | PaddleClas 模型名 | 图像编码器权重 |
 | --- | --- |
-| MobileCLIP_S0 | [mobileclip_s0_image.pdparams](https://github.com/yqf66/PaddleClas/releases/download/mobileclip-v1-paddle-weights/mobileclip_s0_image.pdparams) |
-| MobileCLIP_S1 | [mobileclip_s1_image.pdparams](https://github.com/yqf66/PaddleClas/releases/download/mobileclip-v1-paddle-weights/mobileclip_s1_image.pdparams) |
-| MobileCLIP_S2 | [mobileclip_s2_image.pdparams](https://github.com/yqf66/PaddleClas/releases/download/mobileclip-v1-paddle-weights/mobileclip_s2_image.pdparams) |
-| MobileCLIP_B | [mobileclip_b_image.pdparams](https://github.com/yqf66/PaddleClas/releases/download/mobileclip-v1-paddle-weights/mobileclip_b_image.pdparams) |
-| MobileCLIP_B_LT | [mobileclip_blt_image.pdparams](https://github.com/yqf66/PaddleClas/releases/download/mobileclip-v1-paddle-weights/mobileclip_blt_image.pdparams) |
+| MobileCLIP_S0 | [mobileclip_s0_image.pdparams](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/mobileclip_s0_image.pdparams) |
+| MobileCLIP_S1 | [mobileclip_s1_image.pdparams](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/mobileclip_s1_image.pdparams) |
+| MobileCLIP_S2 | [mobileclip_s2_image.pdparams](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/mobileclip_s2_image.pdparams) |
+| MobileCLIP_B | [mobileclip_b_image.pdparams](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/mobileclip_b_image.pdparams) |
+| MobileCLIP_B_LT | [mobileclip_blt_image.pdparams](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/mobileclip_blt_image.pdparams) |
 
-[权重发布页](https://github.com/yqf66/PaddleClas/releases/tag/mobileclip-v1-paddle-weights)同时提供 SHA256 校验值及许可说明，方便下载核验和维护者转存。权重保留 Apple ML Research Model License，完整条款见 [第三方许可文件](MobileCLIP_THIRD_PARTY_LICENSES.txt)。
+上表使用 Paddle 官方 BOS 托管的图像编码器权重。权重保留 Apple ML Research Model License，完整条款见 [第三方许可文件](MobileCLIP_THIRD_PARTY_LICENSES.txt)。
+
+下载后可使用 `sha256sum mobileclip_*_image.pdparams` 核对文件：
+
+```text
+e5c94b4cc25836acde1dc6e1da3220fd76a5f4c65e0641f974d1a5770132e7ec  mobileclip_s0_image.pdparams
+0ede7db20f4d975b56150711a595e86f9fad83de4170a365b3cf5b83e6a718ae  mobileclip_s1_image.pdparams
+fda202ab2968192a5e0c1fba09146c4f21588fcc5203eb4bd4aa2c58d4eb5115  mobileclip_s2_image.pdparams
+92fd309d5d751ee0c3dd3b8097caed3fd6d44355c777b0e308516a63a636e408  mobileclip_b_image.pdparams
+5521cf24bdd6ad1db5ff78e6a489d3aca736a9df70e5c0d751ecb6b361a5314c  mobileclip_blt_image.pdparams
+```
 
 ```python
 from ppcls.arch.backbone import MobileCLIP_S0
@@ -37,7 +47,7 @@ model = MobileCLIP_S0(pretrained=True, class_num=0)
 classifier = MobileCLIP_S0(pretrained="mobileclip_s0_image.pdparams", class_num=1000)
 ```
 
-这些 checkpoint 不包含训练好的 ImageNet 分类头；`class_num>0` 时分类头需要训练。它们不能直接用于包含文本编码器的完整 `MobileCLIP` 图文模型。`pretrained=False` 从随机参数开始初始化。
+这些 checkpoint 仅包含 `image_encoder.*` 参数，不包含 `head.weight`、`head.bias` 或文本编码器参数。图像编码器中的 512 维投影保留，用于图文特征对齐；它不是 ImageNet 分类头。`class_num=0` 直接返回图像特征；`class_num>0` 时新建的分类头从随机参数开始，需要使用分类数据训练后再评估分类准确率。它们不能直接用于包含文本编码器的完整 `MobileCLIP` 图文模型。`pretrained=False` 从随机参数开始初始化。
 
 ## 权重转换说明
 
@@ -66,7 +76,7 @@ python tools/export_model.py -c ppcls/configs/MobileCLIP/MobileCLIP_S0.yaml \
 
 TIPC 配置位于 `test_tipc/configs/MobileCLIP`，使用仓库现有 TIPC 流程执行。
 
-部署预测时，`deploy/utils/predictor.py` 仅对旧格式 `.pdmodel` 启用 `enable_memory_optim()`。该接口请求旧推理图的 `memory_optimize_pass`；在已验证的 Paddle PIR 环境中，对 `.json` 模型启用它会在 `create_predictor` 阶段报 `Not find predictor_id ... and pass_name memory_optimize_pass`。跳过该旧优化使 PIR 导出模型能够创建预测器，旧格式模型继续使用原有设置。
+部署预测时，`deploy/utils/predictor.py` 对 PIR `.json` 模型跳过 `enable_memory_optim()`，对旧格式 `.pdmodel` 保留该调用。该接口启用的旧推理图内存优化与已验证的 PIR 环境不兼容：在 Paddle `3.4.0.dev20260324`、CPU、`ir_optim=True` 下，MobileCLIP_S0 和 ResNet18 的 PIR 导出模型均在开启它时于 `create_predictor` 阶段报 `Not find predictor_id 0 and pass_name memory_optimize_pass`；仅跳过该调用后，两个模型均能创建预测器并完成推理。这是共享预测器的 PIR 兼容处理；分类权重、网络结构和图优化开关不受此条件控制。五个 MobileCLIP 型号和 ResNet18 的 batch=1、2 预测器/动态图对照均已通过。
 
 ## 图文推理
 
