@@ -74,9 +74,26 @@ python tools/export_model.py -c ppcls/configs/MobileCLIP/MobileCLIP_S0.yaml \
   -o Arch.pretrained=False -o Global.pretrained_model=output/latest
 ```
 
-TIPC 配置位于 `test_tipc/configs/MobileCLIP`，使用仓库现有 TIPC 流程执行。
+TIPC 配置位于 `test_tipc/configs/MobileCLIP`，使用仓库现有 TIPC 流程执行。五个模型配置均设置 `Global.export_with_pir: true`，导出 `inference.json` 和 `inference.pdiparams`，部署使用 Paddle 3.3.0。
 
-部署预测时，`deploy/utils/predictor.py` 对 PIR `.json` 模型跳过 `enable_memory_optim()`，对旧格式 `.pdmodel` 保留该调用。该接口启用的旧推理图内存优化与已验证的 PIR 环境不兼容：在 Paddle `3.4.0.dev20260324`、CPU、`ir_optim=True` 下，MobileCLIP_S0 和 ResNet18 的 PIR 导出模型均在开启它时于 `create_predictor` 阶段报 `Not find predictor_id 0 and pass_name memory_optimize_pass`；仅跳过该调用后，两个模型均能创建预测器并完成推理。这是共享预测器的 PIR 兼容处理；分类权重、网络结构和图优化开关不受此条件控制。五个 MobileCLIP 型号和 ResNet18 的 batch=1、2 预测器/动态图对照均已通过。
+## 部署预测
+
+训练分类头并导出后，在 `deploy` 目录使用 MobileCLIP 专用配置：
+
+```bash
+cd deploy
+python python/predict_cls.py -c configs/inference_mobileclip.yaml \
+  -o Global.inference_model_dir=../inference \
+  -o Global.use_gpu=False
+```
+
+该配置使用 RGB、`[0, 1]` 输入，默认分辨率为 S0/S1/S2 的 256。B/B-LT 额外传入 `-o PreProcess.transform_ops.0.ResizeImage.resize_short=224 -o PreProcess.transform_ops.1.CropImage.size=224`。五份 TIPC 配置使用同一部署配置。
+
+`Global.use_new_executor: True` 仅在 MobileCLIP 部署配置中显式开启。公共预测器读取该选项，默认值为 `False`；保留原有 `config.enable_memory_optim()` 调用，仅在显式开启时提前调用 `config.enable_new_executor()`。因此，未配置此选项的其他模型沿用原有预测器流程。
+
+在 Paddle 3.3.0、CPU、`ir_optim=True` 下，MobileCLIP_S0 和 ResNet18 的 PIR 模型均可复现 `Not find predictor_id 0 and pass_name memory_optimize_pass`。Paddle 自动识别 PIR 并选择新执行器的时机晚于旧内存优化的初始化检查；显式提前开启新执行器后，框架会在初始化时关闭不适用的旧优化。模型结构、权重和导出文件无需为此修改。该配置处理针对 PIR 推理初始化，不代表关闭 PIR 执行器自身的内存管理。
+
+Paddle 3.3.0 CPU float32 复测中，五个 MobileCLIP 型号按默认配置重新导出后，均通过专用部署命令和 batch=1、2 的预测器/动态图对照；加上 ResNet18 的 PIR 对照，共 12 项，最大输出绝对误差为 `3.43e-7`。ResNet18 的旧格式模型在新选项未配置和显式为 `False` 时，batch=1、2 均通过，公共预测器的默认逻辑与上游一致。
 
 ## 图文推理
 

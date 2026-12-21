@@ -12,6 +12,7 @@ Global:
   use_visualdl: false
   image_shape: [3, 256, 256]
   save_inference_dir: ./inference
+  export_with_pir: true
 Arch:
   name: MobileCLIP_S1
   class_num: 1000
