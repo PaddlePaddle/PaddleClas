@@ -118,6 +118,11 @@ class Predictor(object):
             # (exported with paddle>=3.0 and Global.export_with_pir=True).
             config.enable_cinn()
 
+        if args.get("use_new_executor", False):
+            # Explicitly enable the executor before Paddle auto-detects PIR so
+            # initialization can disable the legacy memory optimization pass.
+            config.enable_new_executor()
+
         config.enable_memory_optim()
         # use zero copy
         config.switch_use_feed_fetch_ops(False)

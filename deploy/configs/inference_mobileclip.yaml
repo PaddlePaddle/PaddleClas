@@ -1,0 +1,37 @@
+# S0/S1/S2 use 256; set resize_short and crop size to 224 for B/B-LT.
+Global:
+  infer_imgs: "../docs/images/inference_deployment/whl_demo.jpg"
+  inference_model_dir: "../inference"
+  batch_size: 1
+  use_gpu: True
+  enable_mkldnn: False
+  cpu_num_threads: 10
+  benchmark: False
+  use_fp16: False
+  ir_optim: True
+  use_tensorrt: False
+  gpu_mem: 8000
+  enable_profile: False
+  use_new_executor: True
+
+PreProcess:
+  transform_ops:
+    - ResizeImage:
+        resize_short: 256
+        interpolation: bilinear
+        backend: pil
+    - CropImage:
+        size: 256
+    - NormalizeImage:
+        scale: 0.00392156862745098
+        mean: [0.0, 0.0, 0.0]
+        std: [1.0, 1.0, 1.0]
+        order: ""
+        channel_num: 3
+    - ToCHWImage:
+
+PostProcess:
+  main_indicator: Topk
+  Topk:
+    topk: 5
+    class_id_map_file: "../ppcls/utils/imagenet1k_label_list.txt"
